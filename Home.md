@@ -36,25 +36,25 @@ Mai jos găsiți link-urile către jurnalele de prompt-uri ale fiecărui membru,
 * [[Documentatie AI - Bulgarescu Vlad]](Modul2-Vlad-AI-Log)
 * [[Documentatie AI - Covalciuc Luca]](Modul2-Luca-AI-Log)
 * [[Documentatie AI - Matrescu Andrei]](Modul2-Andrei-AI-Log)
-* [[Documentatie AI - ]](Modul2--AI-Log)
+* [[Documentatie AI - Ciobotaru Dumitru]](Modul2-Dumitru-AI-Log)
 
 
 ### 🔹 Modul 3 (Scrum: Ciobanu Andrei Robert)
-* [[Documentatie AI - Ciobanu Andrei]](Modul3-Andrei-AI-Log)
-* [[Documentatie AI - Membru 2]](Modul3-Membru2-AI-Log)
-* [[Documentatie AI - Membru 3]](Modul3-Membru3-AI-Log)
-* [[Documentatie AI - Membru 4]](Modul3-Membru4-AI-Log)
-* [[Documentatie AI - Membru 5]](Modul3-Membru5-AI-Log)
-* [[Documentatie AI - Membru 6]](Modul3-Membru6-AI-Log)
+* [Documentatie AI - Ciobanu Andrei](Modul3-Andrei-AI-Log)
+* [Documentatie AI - Damian Florentina](Modul3-Florentina-AI-Log)
+* [Documentatie AI - Prodan Alexandra](Modul3-Alexandra-AI-Log)
+* [Documentatie AI - Ailutoaiei Calin](Modul3-Calin-AI-Log)
+* [Documentatie AI - Horodinca Alexandru](Modul3-AlexandruH-AI-Log)
+* [Documentatie AI - Ionescu Alexandru](Modul3-AlexandruI-AI-Log)
 
 
 ### 🔸 Modul 4 (Scrum: Sichim Petru)
-* [[Documentatie AI - Sichim Petru]](Modul4-Petru-AI-Log)
-* [[Documentatie AI - Membru 2]](Modul4-Membru2-AI-Log)
-* [[Documentatie AI - Membru 3]](Modul3-Membru3-AI-Log)
-* [[Documentatie AI - Membru 4]](Modul3-Membru4-AI-Log)
-* [[Documentatie AI - Membru 5]](Modul3-Membru5-AI-Log)
-* [[Documentatie AI - Membru 6]](Modul3-Membru6-AI-Log)
+* [Documentatie AI - Sichim Petru](Modul4-Petru-AI-Log)
+* [Documentatie AI - Chirica Razvan](Modul4-Razvan-AI-Log)
+* [Documentatie AI - Durbaca Cosmin](Modul3-Cosmin-AI-Log)
+* [Documentatie AI - Tarnovan Emilian](Modul3-Emilian-AI-Log)
+* [Documentatie AI - Panainte Tudor](Modul3-Tudor-AI-Log)
+* [Documentatie AI - Lupascu Maria](Modul3-Maria-AI-Log)
 
 
 ---
