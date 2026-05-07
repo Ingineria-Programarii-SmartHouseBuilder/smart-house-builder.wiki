@@ -11,9 +11,9 @@ Pentru o navigare facilă, proiectul a fost împărțit în 4 module principale.
 | Modul | Descriere / Responsabilitate | Scrum Master |
 | :--- | :--- | :--- |
 | **Modul 1** | [Catalog & Products] | **Leonte Alexandru-Valentin** |
-| **Modul 2** | [] | [Cavaleru Stefan] |
-| **Modul 3** | [] | [Ciobanu Andrei Robert] |
-| **Modul 4** | [] | [Sichim Petru] |
+| **Modul 2** | [] | **Cavaleru Stefan** |
+| **Modul 3** | [] | **Ciobanu Andrei Robert** |
+| **Modul 4** | [] | **Sichim Petru** |
 
 ---
 
