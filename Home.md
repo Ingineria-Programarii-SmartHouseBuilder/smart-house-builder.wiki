@@ -58,4 +58,4 @@ Mai jos găsiți link-urile către jurnalele de prompt-uri ale fiecărui membru,
 
 
 ---
-> **Notă pentru echipa:** Vă rugăm să folosiți formatul standard stabilit pentru paginile individuale pentru a menține consistența documentației predate.
+> **Notă pentru echipa:** Vă rugăm să folosiți formatul standard stabilit pentru paginile individuale pentru a menține consistența documentației.
