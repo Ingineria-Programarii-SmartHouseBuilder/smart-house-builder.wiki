@@ -1,6 +1,9 @@
-# Ghid Tehnic: AWS & Terraform (Q&A)
+# Ghid Tehnic: AWS & Terraform 
 
-Acest document centralizează întrebările esențiale pentru configurarea infrastructurii AWS și integrarea imaginilor în S3.
+**Rol:** Devops/Backend
+
+**Task:**
+Integrare AWS/S3 pentru imagini
 
 ---
 
