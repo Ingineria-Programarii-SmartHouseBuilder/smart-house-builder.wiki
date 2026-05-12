@@ -1,15 +1,18 @@
 Modul: 1
+
 Rol: Backend
+
 Log Interacțiuni
+
 🔹 [12 Mai 2026] - [Generare și depanare teste unitare]
+
 1. Context & Prompt:
 
 "Fă-mi cod de test pentru DeviceController și CategoryController. [Follow-up după erori]: Updatează codul pentru Spring Boot 3.4+ (folosind @MockitoBean în loc de @MockBean) și corectează constructorii pentru DTO-urile de tip Record care folosesc Map<String, Object>."
 
 2. Am generat clasele de test folosind adnotarea @WebMvcTest și am configurat mock-urile necesare pentru a permite pornirea contextului de Spring, având în vedere dependențele complexe de securitate.
 
-
-@WebMvcTest(DeviceController.class)
+`@WebMvcTest(DeviceController.class)
 @AutoConfigureMockMvc(addFilters = false) // Necesar pentru bypass filtre securitate
 public class DeviceControllerTest {
 
@@ -32,7 +35,7 @@ public class DeviceControllerTest {
             Map.<String, Object>of("power", "10W") // Fix pentru constrângeri de tip (Generics)
         );
     }
-}
+}`
 
 3. Evaluare & Recenzie:
 
