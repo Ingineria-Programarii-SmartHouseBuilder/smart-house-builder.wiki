@@ -131,7 +131,8 @@ Va trebui să adăugăm un script de test în fișierul principal:"
 "scripts": {
   "test": "vitest",
   "coverage": "vitest run --coverage"
-}```
+}
+```
 
 
 "De ce fișiere mai am nevoie?
