@@ -1,13 +1,42 @@
 # Documentație Interacțiune AI - Panainte Tudor-Emanuel
+### **Modul:** 4
+### **Rol:** UX + Backend
+
+---
+
+## Log Interacțiuni
+
+### 🔹 [DATA] - [TITLU TASK, ex: Generare structură JSON]
+
+**1. Context & Prompt:**
+> "Aici introduci textul exact pe care l-ai trimis către AI"
+
+**2. Răspuns AI:**
+Aici pui răspunsul primit. Dacă este cod, folosește blocurile de mai jos:
+
+```limbaj_programare
+// Lipsește codul aici
+// Exemplu: console.log("Hello World");
+```
+
+**3. Evaluare & Recenzie:**
+* **Acuratețe:** [✅ Ok / ⚠️ Greșit / ❌ Incomplet]
+* **Opinie personală:** A fost util răspunsul? A înțeles contextul proiectului?
+* **Corecții aplicate:** Ce ai modificat manual la răspunsul AI-ului pentru a-l integra în proiect?
+
+---
+
+### 🔹 [DATA] - [URMĂTORUL TASK]
+(Repetă structura de mai sus pentru fiecare interacțiune nouă)
 
 # First Sprint
-### Prompt:
-“Uite acest exemplu de clasa record pentru specificatiile unor produse smart.
+### 🔹 [DATA] - [TITLU TASK, ex: Generare structură JSON]
+**1. Context & Prompt:**
+>“Uite acest exemplu de clasa record pentru specificatiile unor produse smart.
 (exemplu)
 Mai este vreun parametru pe care ar trebui sa-l adaug sau este vreo greseala in codul scris de mine?”
 
-
-### Raspuns: 
+**2. Răspuns AI:**
 Diverse propuneri de ajustari/imbunatatiri
 
 **Exemplu raspuns:**
@@ -16,18 +45,39 @@ Iata review-ul:
 energy_class: Excelenta ideea cu Enum-ul! Este cea mai buna abordare. Creeaza un Enum cu noile clase energetice europene (A, B, C, D, E, F, G) si eventual adauga (A_PLUS, A_PLUS_PLUS, A_PLUS_PLUS_PLUS) pentru produsele mai vechi. Adauga obligatoriu si @NotNull.
 power_consumption_w: Schimba din String in Integer. Puterea in wati este o valoare pur matematica si o vei folosi pentru filtre (ex: sub 2000W). Adauga @NotNull si @Min(value = 1).
 
+**3. Evaluare & Recenzie:**
+* **Acuratețe:** ✅ Ok 
+* **Opinie personală:** Foarte util, intelegea bine structura si imi atragea atentia asupra lucrurilor pe care le uitasem/gresisem
+* **Corecții aplicate:** Mai dadea propuneri in plus, care nu imi conveneau si doar nu le implementam
+
 ***
 
 # Second Sprint
 
-### Prompt:
-populeaza baza de date cu cate 3 deviceuri pentru fiecare categorie, preferabil deviceurile sa fie cat mai unice.
+### 🔹 [DATA] - [TITLU TASK, ex: Generare structură JSON]
+**1. Context & Prompt:**
+>populeaza baza de date cu cate 3 deviceuri pentru fiecare categorie, preferabil deviceurile sa fie cat mai unice.
 
-### Raspuns:
-`INSERT INTO devices (category_id, name, brand, description, image_url, communication_protocol, specifications) VALUES -- 1. CAMERE SMART (category_id: 1) (1, 'Tapo C200', 'TP-Link', 'Camera inteligenta de interior cu rotire 360.', 'url_tapo_c200.jpg', 'WIFI', '{"resolution": "FHD_1080P", "field_of_view_degrees": 114, "has_night_vision": true, "optical_zoom_x": 0, "digital_zoom_x": 4, "storage_type": "MICRO_SD", "power_source": "WIRED", "communication_protocol": "WIFI"}'), (1, 'Argus 3 Pro', 'Reolink', 'Camera exterior 100% fara fir cu panou solar.', 'url_argus3.jpg', 'WIFI', '{"resolution": "QHD_2K", "field_of_view_degrees": 122, "has_night_vision": true, "optical_zoom_x": 1, "digital_zoom_x": 16, "storage_type": "LOCAL_AND_CLOUD", "power_source": "SOLAR", "communication_protocol": "WIFI"}'), (1, 'UniFi Protect G4', 'Ubiquiti', 'Camera profesionala 4K cu alimentare prin cablu de net.', 'url_unifi_g4.jpg', 'WIFI', '{"resolution": "UHD_4K", "field_of_view_degrees": 110, "has_night_vision": true, "optical_zoom_x": 3, "digital_zoom_x": 0, "storage_type": "NVR", "power_source": "POE", "communication_protocol": "WIFI"}'), -- 2. PRELUNGITOARE SMART (category_id: 2) (2, 'P130 Smart Strip', 'Tapo', 'Prelungitor smart cu 3 prize si 3 porturi USB.', 'url_tapo_p130.jpg', 'WIFI', '{"number_of_sockets": 3, "number_of_usb_ports": 3, "max_power_w": 3680, "max_current_a": 16, "has_energy_monitoring": true, "cable_length_m": 1.5, "communication_protocol": "WIFI"}'), (2, 'Gosund CP5', 'Gosund', 'Prelungitor compact ideal pentru birou.', 'url_gosund_cp5.jpg', 'WIFI', '{"number_of_sockets": 4, "number_of_usb_ports": 0, "max_power_w": 2500, "max_current_a": 10, "has_energy_monitoring": false, "cable_length_m": 2.0, "communication_protocol": "WIFI"}'), (2, 'Eve Energy Strip', 'Eve', 'Prelungitor premium compatibil cu Apple HomeKit.', 'url_eve_strip.jpg', 'THREAD', '{"number_of_sockets": 3, "number_of_usb_ports": 0, "max_power_w": 3680, "max_current_a": 16, "has_energy_monitoring": true, "cable_length_m": 1.9, "communication_protocol": "THREAD"}'), `
-`….`
+**2. Răspuns AI:**
 
-Cu mici greseli in special cu denumirile enumurilor de la specificatii
+```SQL
+INSERT INTO devices (category_id, name, brand, description, image_url, communication_protocol, specifications) 
+VALUES 
+-- 1. CAMERE SMART (category_id: 1) 
+(1, 'Tapo C200', 'TP-Link', 'Camera inteligenta de interior cu rotire 360.', 'url_tapo_c200.jpg', 'WIFI', '{"resolution": "FHD_1080P", "field_of_view_degrees": 114, "has_night_vision": true, "optical_zoom_x": 0, "digital_zoom_x": 4, "storage_type": "MICRO_SD", "power_source": "WIRED", "communication_protocol": "WIFI"}'), 
+(1, 'Argus 3 Pro', 'Reolink', 'Camera exterior 100% fara fir cu panou solar.', 'url_argus3.jpg', 'WIFI', '{"resolution": "QHD_2K", "field_of_view_degrees": 122, "has_night_vision": true, "optical_zoom_x": 1, "digital_zoom_x": 16, "storage_type": "LOCAL_AND_CLOUD", "power_source": "SOLAR", "communication_protocol": "WIFI"}'), 
+(1, 'UniFi Protect G4', 'Ubiquiti', 'Camera profesionala 4K cu alimentare prin cablu de net.', 'url_unifi_g4.jpg', 'WIFI', '{"resolution": "UHD_4K", "field_of_view_degrees": 110, "has_night_vision": true, "optical_zoom_x": 3, "digital_zoom_x": 0, "storage_type": "NVR", "power_source": "POE", "communication_protocol": "WIFI"}'), 
+-- 2. PRELUNGITOARE SMART (category_id: 2) 
+(2, 'P130 Smart Strip', 'Tapo', 'Prelungitor smart cu 3 prize si 3 porturi USB.', 'url_tapo_p130.jpg', 'WIFI', '{"number_of_sockets": 3, "number_of_usb_ports": 3, "max_power_w": 3680, "max_current_a": 16, "has_energy_monitoring": true, "cable_length_m": 1.5, "communication_protocol": "WIFI"}'), 
+(2, 'Gosund CP5', 'Gosund', 'Prelungitor compact ideal pentru birou.', 'url_gosund_cp5.jpg', 'WIFI', '{"number_of_sockets": 4, "number_of_usb_ports": 0, "max_power_w": 2500, "max_current_a": 10, "has_energy_monitoring": false, "cable_length_m": 2.0, "communication_protocol": "WIFI"}'), 
+(2, 'Eve Energy Strip', 'Eve', 'Prelungitor premium compatibil cu Apple HomeKit.', 'url_eve_strip.jpg', 'THREAD', '{"number_of_sockets": 3, "number_of_usb_ports": 0, "max_power_w": 3680, "max_current_a": 16, "has_energy_monitoring": true, "cable_length_m": 1.9, "communication_protocol": "THREAD"}'), 
+. . .
+```
+
+**3. Evaluare & Recenzie:**
+* **Acuratețe:** ❌ Incomplet
+* **Opinie personală:** A fost util insa cu mici greseli in special cu denumirile enumurilor de la specificatii
+* **Corecții aplicate:** A trebuit sa modific lucruri in jsonul specificatii deoarece gresea enumurile si alte lucruri, desi erau discutate in acelasi chat cu nu mult timp in urma
 
 ***
 
