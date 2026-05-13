@@ -1,3 +1,5 @@
+Documentație Interacțiune AI - Panainte Tudor-Emanuel
+
 # First Sprint
 ### Prompt:
 “Uite acest exemplu de clasa record pentru specificatiile unor produse smart.
