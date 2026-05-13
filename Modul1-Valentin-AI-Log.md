@@ -389,3 +389,55 @@ test('bara de cautare actualizeaza starea', () => {
 * **Opinie personală:** Mi-a dat o directie buna, dupa care am continuat sa rulez si sa rezolv erorile care au mai aparut
 
 ---
+
+### 🔹 [09.05.2026] - [Conectare Backend - AWS]
+
+**1. Context & Prompt:**
+> "as vrea sa ma conectez la baza de date din AWS.
+
+uite instructiunile de conectare.
+
+cum leg in IntelliJ?
+(i-am atasat si un fisier .md in care erau trecute instructiunile pentru a ne conecta la baza de date)"
+
+**2. Răspuns AI:**
+"Instrucțiunile pe care le-ai trimis clarifică totul. Colegii tăi au configurat baza de date pe AWS folosind o metodă de securitate prin "IAM Authentication Token", ceea ce înseamnă că parola ta se va schimba dinamic.
+
+Iată exact pașii pe care trebuie să îi urmezi în IntelliJ, conform ghidului echipei tale:
+
+1. Crearea fișierului de configurare
+În proiectul tău Spring Boot, mergi în folderul resources și creează un fișier nou numit exact application-dev.properties.
+
+2. Conectarea la panoul Database din IntelliJ
+În partea dreaptă a ecranului din IntelliJ, apasă pe iconița de Database.
+
+Apasă pe butonul +, mergi la Data Sources și selectează PostgreSQL.
+
+3. Introducerea datelor de conectare
+În fereastra care se deschide, completează astfel:
+
+Host: Copiază valoarea "Endpoint" din panoul RDS din AWS.
+
+User: Scrie postgres.
+
+Password: Mergi în AWS, apasă pe Get Token (sub IAM Authentication Token), copiază textul generat și dă-i paste aici.
+
+Apasă pe Test Connection. Dacă primești mesajul Succeeded, apasă Apply și OK.
+
+4. Generarea proprietăților în cod
+Deschide fișierul application-dev.properties (cel creat la pasul 1).
+
+Dă drag & drop (trage cu mouse-ul) conexiunea de bază de date pe care tocmai ai creat-o în panoul din dreapta, direct în fișierul de proprietăți.
+
+Liniile de cod vor fi generate automat, dar câmpul pentru parolă va fi gol. Dă din nou paste la acel Token IAM după egalul de la parolă.
+
+Atenție maximă la un detaliu crucial din ghidul vostru:
+Acel token AWS pe care îl folosești ca parolă expiră la fiecare 15 minute. Dacă la un moment dat închizi aplicația și vrei să o repornești, iar aceasta "crapă" cu exit code 1, va trebui să intri iar în AWS, să dai click pe Get Token, și să înlocuiești parola din application-dev.properties.
+
+Spor la conectare și dă-mi de veste dacă aplicația afișează Started SmartHouseBuilderApplication în consolă!"
+
+
+**3. Evaluare & Recenzie:**
+* **Acuratețe:** ✅ Ok 
+* **Opinie personală:** A fost foarte usor de inteles si foarte util! Totul a mers rapid.
+---
