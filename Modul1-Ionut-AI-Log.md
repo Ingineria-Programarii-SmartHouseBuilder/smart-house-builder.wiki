@@ -1,5 +1,29 @@
 Modul: 1
 
+Rol: Backend & DevOps AI: Google Gemini Pro 3.1 Browser: Opera GX
+
+Log Interacțiuni
+
+🔹 [20 Aprilie 2026] - [Repararea DemoDataSeeder pentru Postgres]
+
+Context & Prompt: "Cum repar DemoDataSeeder? Local îmi crapă din cauza constrângerilor de bază de date (Foreign Keys), dar pe AWS pare să meargă.
+
+Implementarea unui Factory Pattern pentru parsere de XML este soluția ideală aici, deoarece respectă principiul Open-Closed (poți adăuga magazine noi fără să modifici codul existent).
+
+Problema principală în gestionarea datelor de demo este ordinea inserării și verificarea duplicatelor.
+
+Idempontență: Verifică întotdeauna dacă datele există deja folosind if (repository.count() > 0) înainte de a rula logica de inserare.
+
+Garantarea Relațiilor: Într-o bază de date relațională, nu poți salva un Device fără un category_id valid. Trebuie să salvezi întâi Category, să recuperezi obiectul cu ID-ul generat, și abia apoi să îl asociezi obiectului Device.
+
+Rolul @Transactional: Adnotarea asigură că întreaga operațiune de populare este atomică. Dacă un singur produs eșuează, baza de date revine la starea inițială, prevenind datele corupte.
+
+Evaluare & Recenzie: Acuratețe: [✅ Ok].
+
+Opinie personală: AI-ul a inteles ce am cerut, mi-a dat idei si sfaturi.
+
+Modul: 1
+
 Rol: Backend & DevOps
 AI: Google Gemini Pro 3.1
 Browser: Opera GX
