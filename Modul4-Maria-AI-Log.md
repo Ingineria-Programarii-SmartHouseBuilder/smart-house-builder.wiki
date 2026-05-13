@@ -1,8 +1,7 @@
 # Documentație Interacțiune AI - Lupascu Maria
 ### **Modul:** 4
 ### **Rol:** Backend
-
----
+### **Model AI** Google Gemini Pro 3.1
 
 ## Log Interacțiuni
 
