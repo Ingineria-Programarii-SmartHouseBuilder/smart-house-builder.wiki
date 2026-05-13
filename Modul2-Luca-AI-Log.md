@@ -8,7 +8,7 @@
 
 ## Log Interacțiuni
 
-🔹 **[8 MAI 2026] - Bugfix: Eroare Undo/Redo la ștergerea elementelor**
+## 🔹 [8 MAI 2026] - Bugfix: Eroare Undo/Redo la ștergerea elementelor
 
 **1. Context & Prompt:**
 
@@ -35,7 +35,7 @@ const handleDelete = (id: string) => {
 
 
 
-🔹 **[8 MAI 2026] - Bugfix: se stergeau elemente random de pe grid cand se apasa pe X**
+ ## 🔹 [8 MAI 2026] - Bugfix: se stergeau elemente random de pe grid cand se apasa pe X
 
 **1. Context & Prompt:**
 
@@ -61,7 +61,7 @@ setPlacedFurniture(prev => prev.filter(f => f.id !== furniture.id)); // Corect
 
 
 
-🔹 **[8 MAI 2026] - Bugfix: zoom in / zoom out iar buttonul x se randa gresit pe grid**
+## 🔹 [8 MAI 2026] - Bugfix: zoom in / zoom out iar buttonul x se randa gresit pe grid
 
 **1. Context & Prompt:**
 
