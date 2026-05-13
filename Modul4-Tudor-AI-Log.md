@@ -1,4 +1,4 @@
-Documentație Interacțiune AI - Panainte Tudor-Emanuel
+# Documentație Interacțiune AI - Panainte Tudor-Emanuel
 
 # First Sprint
 ### Prompt:
