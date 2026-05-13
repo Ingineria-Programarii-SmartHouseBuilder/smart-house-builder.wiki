@@ -51,10 +51,10 @@ Mai jos găsiți link-urile către jurnalele de prompt-uri ale fiecărui membru,
 ### 🔸 Modul 4 (Scrum: Sichim Petru)
 * [Documentatie AI - Sichim Petru](Modul4-Petru-AI-Log)
 * [Documentatie AI - Chirica Razvan](Modul4-Razvan-AI-Log)
-* [Documentatie AI - Durbaca Cosmin](Modul3-Cosmin-AI-Log)
-* [Documentatie AI - Tarnovan Emilian](Modul3-Emilian-AI-Log)
-* [Documentatie AI - Panainte Tudor](Modul3-Tudor-AI-Log)
-* [Documentatie AI - Lupascu Maria](Modul3-Maria-AI-Log)
+* [Documentatie AI - Durbaca Cosmin](Modul4-Cosmin-AI-Log)
+* [Documentatie AI - Tarnovan Emilian](Modul4-Emilian-AI-Log)
+* [Documentatie AI - Panainte Tudor](Modul4-Tudor-AI-Log)
+* [Documentatie AI - Lupascu Maria](Modul4-Maria-AI-Log)
 
 
 ---
