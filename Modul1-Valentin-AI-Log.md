@@ -571,3 +571,50 @@ Nu trebuie să îți blochezi dezvoltarea așteptând aprobarea de la Flanco! Un
 * **Opinie personală:** A fost un raspuns bun, m-a facut sa nu mai am asa mari griji in legatura cu lipsa unui raspuns din partea Flanco
 ---
 
+
+### 🔹 [26.04.2026] - [Opinie evitare Scraping]
+
+**1. Context & Prompt:**
+> "vreau sa ma interesez putin de politicile magazinelor online de la care ar trebui sa fac scraping, cum ar fi emag, altex, amazon etc.
+ma gandesc ca aceasta operatie, scraping-ul, nu e chiar etica, asa ca s-ar putea sa apara probleme daca nu comunic cu acele firme in prealabil, nu?
+ma gandesc totodata ca, pe cealalta parte, daca vorbesc cu aceste firme, s-ar putea sa nu mai trebuiasca sa fac scraping si sa imi poata oferi ei direct lista cu produse direct. 
+ce sfaturi ai in aceasta directie?"
+
+**2. Răspuns AI:**
+Salut, Valy! Ai atins un punct excelent și foarte matur din punct de vedere arhitectural și de business. Faptul că te gândești la implicațiile etice și legale arată că privești acest proiect dincolo de cerințele stricte ale facultății.
+
+Ai perfectă dreptate, scraping-ul este o zonă gri, iar marile magazine tratează acest subiect foarte serios. Iată o analiză a situației și sfaturile mele pentru a naviga această problemă:
+
+1. Realitatea despre Scraping și Termenii și Condițiile (ToS)
+Aproape toate marile platforme (Amazon, eMAG, Altex) interzic explicit scraping-ul automatizat în documentul lor de Terms of Service și în fișierul robots.txt.
+
+Motivele lor: Scraping-ul agresiv le consumă resursele serverelor (lățime de bandă) și le expune prețurile concurenței.
+
+Măsurile lor: Aceste site-uri folosesc sisteme avansate anti-bot (precum Cloudflare, Datadome, reCAPTCHA). Dacă încerci să faci scraping susținut cu Playwright, cel mai probabil IP-ul tău va fi blocat destul de repede.
+
+2. Discuția directă cu magazinele
+Intuiția ta de a vorbi cu ei este corectă teoretic, dar, practic, abordarea directă funcționează rar. Dacă trimiți un email la suportul tehnic eMAG sau Altex cerând o listă de produse, șansele să primești un răspuns pozitiv sunt minime. Companiile mari nu oferă "dump-uri" de baze de date sau acces la API-uri interne fără contracte comerciale solide, deoarece își protejează cu sfințenie catalogul.
+
+3. Soluția "PCPartPicker": API-urile de Afiliere
+Secretul platformelor precum PCPartPicker nu este scraping-ul brutal, ci Marketingul Afiliat. Acesta este exact pasul către care vă îndrumă și enunțul proiectului tău (ai acel link de Amazon Affiliate în cerințe).
+Marile magazine oferă API-uri oficiale și feed-uri de date (fișiere CSV/XML uriașe, actualizate zilnic) partenerilor afiliați:
+
+Amazon: Oferă Product Advertising API (PA-API). Prin el, poți căuta produse, obține prețuri în timp real și imagini oficiale, perfect legal.
+
+eMAG & Altex: În România, aceste magazine folosesc rețele de afiliere (precum Profitshare sau 2Performant). Odată ce îți faci un cont gratuit acolo, primești acces la feed-uri de produse oficiale (liste complete cu nume, URL, preț actualizat, categorie).
+
+Sfaturi pentru Proiectul de Facultate
+Fiind vorba de un proiect academic, ai două rute abordabile:
+
+Ruta 1: Scraping "Bând" (Educativ). Pentru a bifa cerința tehnică a profului (care vrea să vadă că știi să faci un scraper), poți construi acel AmazonScraper, dar limitează-l la un volum infim. Pune-l să extragă doar 20-30 de produse, o singură dată pe zi. La acest volum, ești sub radarul anti-bot, iar în scop educativ este în general tolerat.
+
+Ruta 2: Arhitectura de Afiliere. Dacă vrei să îi impresionezi la prezentare, le poți explica fix această problemă de etică/blocaje și poți implementa integrarea cu un feed gratuit de la Profitshare/2Performant sau Amazon PA-API, generând direct link-uri cu tag-ul tău de afiliat. (Asta ar rezolva și task-ul [BE] Dev: Affiliate Link Generator din backlog).
+
+Crezi că ar fi mai interesant să investim efort în integrarea unui API oficial de afiliere pentru preluarea datelor, sau preferi să rămânem la implementarea scraper-ului prin Playwright pentru a respecta strict ideea inițială a arhitecturii?
+
+**3. Evaluare & Recenzie:**
+* **Acuratețe:** ⚠️ Incomplet
+* **Opinie personală:** Nu am fost foarte multumit de raspuns, a trebui sa mai insist cu alte prompt-uri in continuare pentru a imi lamuri problema.
+* **Corecții aplicate:** Am cantarit optiunile si am ales a evit scraping-ul in urma acestor discutii.
+
+---
