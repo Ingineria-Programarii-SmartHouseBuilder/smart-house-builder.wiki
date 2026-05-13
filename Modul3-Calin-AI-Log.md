@@ -136,7 +136,7 @@ Feedback-ul meu:
 Util și practic. M-a ajutat să organizez mai bine validarea înainte de apelul către backend.
 
 
-4. Register cu erori pe câmpuri
+#4. Register cu erori pe câmpuri
 
 Fișier: RegisterPage.jsx 
 
@@ -178,7 +178,7 @@ Feedback-ul meu:
 Bun pentru UX. Ideea a fost corectă, dar implementarea finală a trebuit să o adaptez manual la răspunsul backend-ului meu.
 
 
-5. Community - search și filtrare
+#5. Community - search și filtrare
 
 Fișier: CommunityPage.jsx 
 
@@ -218,7 +218,7 @@ Feedback-ul meu:
 Foarte util pe partea de organizare și performanță. Nu a fost soluția finală completă, dar mi-a dat o direcție foarte bună.
 
 
-6. Community - wishlist și sesiune expirată
+#6. Community - wishlist și sesiune expirată
 
 Fișier: CommunityPage.jsx 
 Prompt dat de mine:
@@ -259,7 +259,7 @@ Feedback-ul meu:
 Util mai ales pentru edge cases. A trebuit adaptat, dar m-a ajutat să fac fluxul mai robust.
 
 
-7. SonarQube config
+#7. SonarQube config
 
 Fișier: sonar-project.properties 
 
@@ -290,7 +290,7 @@ Feedback-ul meu:
 Aici AI m-a ajutat concret și destul de mult. Am păstrat structura generală și am ajustat doar căile și naming-ul proiectului.
 
 
-8. GitHub Actions + SonarQube
+#8. GitHub Actions + SonarQube
 
 Fișier: sonarqube.yml 
 
