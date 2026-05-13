@@ -1,6 +1,7 @@
 # Documentație Interacțiune AI - Leonte Alexandru-Valentin
 ### **Modul:** 1
 ### **Rol:** Scrum Master + DevOps + Frontend
+### **Model AI** Google Gemini Pro 3.1
 
 ---
 
@@ -441,3 +442,132 @@ Spor la conectare și dă-mi de veste dacă aplicația afișează Started SmartH
 * **Acuratețe:** ✅ Ok 
 * **Opinie personală:** A fost foarte usor de inteles si foarte util! Totul a mers rapid.
 ---
+
+### 🔹 [09.05.2026] - [Rezolvare Frontend bugs]
+
+**1. Context & Prompt:**
+> "am schimbat ruta si am pus url-ul corect.
+am dat din nou npm run dev in frontend, si refresh la pagina de devices
+am asteptat putin, aparea textul "se cauta produse", iar dupa un timp pagina a devenit alba si au aparu aceste erori in inspect:
+"devices:1  
+Failed to load resource: the server responded with a status of 500 ()
+CatalogPage.jsx:107 
+Uncaught TypeError: devices.map is not a function    at CatalogPage (CatalogPage.jsx:107:37)
+
+CatalogPage.jsx:107 
+Uncaught TypeError: devices.map is not a function    at CatalogPage (CatalogPage.jsx:107:37)
+
+installHook.js:1 
+The above error occurred in the <CatalogPage> component:
+
+    at CatalogPage (http://localhost:5173/src/pages/CatalogPage.jsx:21:39)
+    at RenderedRoute (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=3b6ebc9b:4130:5)
+    at Routes (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=3b6ebc9b:4600:5)
+    at div
+    at ErrorProvider (http://localhost:5173/src/context/ErrorContext.jsx:20:33)
+    at AppContent (http://localhost:5173/src/App.jsx:72:23)
+    at Router (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=3b6ebc9b:4543:15)
+    at BrowserRouter (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=3b6ebc9b:5289:5)
+    at App (http://localhost:5173/src/App.jsx:302:35)
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://reactjs.org/link/error-boundaries to learn more about error boundaries.
+chunk-LPF6KSF2.js?v=3b6ebc9b:19466 
+Uncaught TypeError: devices.map is not a function    at CatalogPage (CatalogPage.jsx:107:37)
+"
+care e problema?"
+
+**2. Răspuns AI:**
+Chiar dacă ai dat de un ecran alb, acum știm clar că frontend-ul tău comunică în sfârșit cu backend-ul. Acesta este un pas uriaș!
+
+Ecranul alb (cunoscut în React drept "White Screen of Death") și cele două erori sunt efectul de domino al unei singure probleme de la backend. Iată de ce s-a întâmplat asta și cum o reparăm:
+
+1. De ce a apărut status 500?
+Exact ca la pagina de Community, backend-ul tău a fost "lovit" de o cerere corectă de la interfață, a luat dispozitivele din baza de date, dar când să le trimită, a crăpat (Status 500).
+Sunt 99% sigur că obiectul pentru dispozitive (DeviceResponse, DeviceDto sau cum l-ați numit) conține și el un câmp de dată (ex: createdAt sau updatedAt) care nu are acea adnotare @JsonFormat.
+
+2. De ce a murit pagina cu devices.map is not a function?
+Când Spring Boot dă eroare (500), el nu trimite o listă goală înapoi, ci trimite un obiect JSON de eroare (care arată cam așa: { "timestamp": "...", "status": 500, "error": "Internal Server Error" }).
+Codul tău frontend a primit acest obiect și l-a salvat cuminte cu setDevices(data). Imediat după, când React a încercat să deseneze pagina, a ajuns la comanda devices.map(...). Deoarece .map() funcționează doar pe array-uri (liste), nu și pe obiecte simple, React s-a blocat și a "stins lumina" (ecran alb).
+
+Planul de rezolvare:
+Pasul 1: Repară Backend-ul (Cauza)
+
+Deschide IntelliJ și uită-te în consolă pentru a confirma eroarea.
+
+Caută clasa pe care o folosiți pentru a trimite dispozitivele (ex: DeviceResponse.java în pachetul dto).
+
+Pune deasupra oricărui câmp de tip LocalDateTime aceeași adnotare ca mai devreme:
+@JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
+
+Repornește backend-ul din IntelliJ.
+
+Pasul 2: Protejează Frontend-ul (Efectul)
+Ca să nu mai primești niciodată ecrane albe când pică serverul, trebuie să ne asigurăm că frontend-ul verifică dacă datele primite sunt într-adevăr o listă.
+
+Deschide CatalogPage.jsx și modifică apelul fetch astfel încât să prindă erorile HTTP corect și să verifice ce a primit. Înlocuiește blocul fetch(url)... (de la linia 32 până la .catch) cu varianta aceasta mai robustă:
+
+```
+fetch(url)
+    .then(response => {
+        // Verificăm dacă serverul a răspuns cu succes (status 200-299)
+        if (!response.ok) {
+            throw new Error(`Serverul a răspuns cu o eroare: ${response.status}`);
+        }
+        return response.json();
+    })
+    .then(data => {
+        // Ne asigurăm că 'data' este un Array înainte să-l punem în state
+        // (Dacă backend-ul trimite date paginate, s-ar putea să trebuiască data.content)
+        if (Array.isArray(data)) {
+            setDevices(data);
+        } else if (data && Array.isArray(data.content)) {
+            // Dacă folosiți paginare în Spring (PageImpl), lista e în 'content'
+            setDevices(data.content);
+        } else {
+            console.error("Format de date necunoscut de la server:", data);
+            setDevices([]); // Punem o listă goală ca să nu crape .map()
+        }
+        setLoading(false);
+    })
+    .catch(error => {
+        console.error("Eroare la preluarea dispozitivelor:", error);
+        setDevices([]); // Salvăm pagina de la ecranul alb
+        setLoading(false);
+    });
+```
+
+**3. Evaluare & Recenzie:**
+* **Acuratețe:** ✅ Ok
+* **Opinie personală:** Raspunsul a fost perfect! M-a ajutat sa rezolv problema initiala.
+---
+
+### 🔹 [28.04.2026] - [Raspuns Feed produse Flanco]
+
+**1. Context & Prompt:**
+> "am aplicat la Flanco dar aplicarea mea inca nu a fost rezolvata. ar trebui sa le dau un mesaj? ma gandesc ca ar fi foarte bine sa am o lista de la un magazin ca flanco"
+
+**2. Răspuns AI:**
+
+Este perfect normal să îți dorești acces la feed-ul Flanco. Fiind un retailer atât de mare, diversitatea datelor lor ar arăta excelent în baza ta de date și ar da greutate proiectului.
+
+Totuși, înainte să le trimiți un mesaj, ia în calcul un mic detaliu de calendar: astăzi este duminică, 3 mai. Având în vedere că vineri a fost 1 Mai (zi liberă), managerii de afiliere de la corporațiile mari sunt, cel mai probabil, într-o mini-vacanță prelungită. Aplicația ta este în așteptare pur și simplu pentru că nu a fost nimeni la birou zilele acestea să o proceseze manual.
+
+Iată cum îți recomand să procedezi:
+
+Așteaptă până marți: Lasă-le ziua de luni pentru a procesa cererile adunate în weekend. Dacă marți la prânz aplicația ta este tot în stadiul „Pending”, atunci da, este momentul perfect să te faci remarcat printr-un mesaj.
+
+Folosește mesageria platformei: Când decizi să le scrii, folosește iconița în formă de plic din dreptul numelui lor (din lista My merchants unde am fost mai devreme).
+
+Fii scurt și la obiect: Poți folosi un mesaj de genul:
+
+"Bună ziua! Vă scriu în legătură cu cererea mea de afiliere, aflată în așteptare. Sunt student și dezvolt un catalog Smart Home (http://smartbuildup.com/) pentru un proiect academic. Ne-ar fi de un real folos să putem integra feed-ul dumneavoastră de produse pentru a popula baza noastră de date și a valida arhitectura aplicației. Vă mulțumesc anticipat!"
+
+Un detaliu tehnic în avantajul tău:
+Nu trebuie să îți blochezi dezvoltarea așteptând aprobarea de la Flanco! Un lucru grozav la 2Performant este că toate fișierele CSV au exact aceeași structură de coloane, indiferent de magazinul emitent. Poți scrie și testa întreaga logică de parsare în Java folosind link-ul de la evoMAG sau case-smart. Când Flanco te va accepta, tot ce vei avea de făcut va fi să adaugi noul URL în sistemul tău, fără să modifici o virgulă în cod.
+
+**3. Evaluare & Recenzie:**
+* **Acuratețe:** ✅ Ok 
+* **Opinie personală:** A fost un raspuns bun, m-a facut sa nu mai am asa mari griji in legatura cu lipsa unui raspuns din partea Flanco
+---
+
