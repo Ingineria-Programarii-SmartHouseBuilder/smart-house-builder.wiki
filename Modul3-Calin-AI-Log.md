@@ -53,7 +53,7 @@ Răspuns util. M-a ajutat să structurez mai bine tratarea erorilor și să fac 
 
 
 
-#2. Login cu MFA și token-uri
+# 2. Login cu MFA și token-uri
 
 Fișier: LoginPage.jsx 
 
