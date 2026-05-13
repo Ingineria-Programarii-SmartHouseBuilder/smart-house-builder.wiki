@@ -30,7 +30,10 @@ const handleDelete = (id: string) => {
 
 - **Acuratețe:** [ ✅ Ok ]
 - **Opinie personală:** A fost super ok a rezolvat bugul si a stiut exact unde sa ma ghideze.
-- **Corecții aplicate:** A trebuit sa-i furnizeze codul unde banuiam ca e o greseala si dupa follow-up mi-a furnizat rezolvarea asta.
+- **Corecții aplicate:** A trebuit sa salvez starea si inainte de a da delete.
+
+
+
 
 🔹 **[8 MAI 2026] - Bugfix: se stergeau elemente random de pe grid cand se apasa pe X**
 
@@ -54,7 +57,7 @@ setPlacedFurniture(prev => prev.filter(f => f.id !== furniture.id)); // Corect
 
 - **Acuratețe:** [ ✅ Ok ]
 - **Opinie personală:** Initial mi-a furnizat un cod care nu avea treaba cu problema dar in final a fost ok.
-- **Corecții aplicate:** A trebuit sa-i furnizez mai multe detalii.
+- **Corecții aplicate:** A trebuit sa modific setLines si in in lines si in furniture la mapari.
 
 
 
@@ -85,4 +88,4 @@ setPlacedFurniture(prev => prev.filter(f => f.id !== furniture.id)); // Corect
 
 - **Acuratețe:** [ ✅ Ok ]
 - **Opinie personală:** Totul a fost ok a furnizat solutia buna.
-- **Corecții aplicate:** Nu am aplicat corectii.
+- **Corecții aplicate:** Am modificat ca toate overlay-urile sa fie in intoriorul div-ului ce tine de scalare .
