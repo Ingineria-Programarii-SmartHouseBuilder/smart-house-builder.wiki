@@ -229,3 +229,163 @@ test('randare corecta a datelor produsului', () => {
 * **Corecții aplicate:** Am modificat mici detalii din codul dat, apoi am continuat cu testarea celorlalte componente din pagina de catalog.
 
 ---
+
+### 🔹 [07.05.2026] - [Problema npm run coverage]
+
+**1. Context & Prompt:**
+> "am rulat npm run coverage:
+"PS C:\Users\Valy\OneDrive\Desktop\ip_proiect\smart-house-builder\Frontend> npm run coverage
+
+> smarthouse-frontend@0.0.0 coverage
+> vitest run --coverage
+
+
+ RUN  v4.1.5 C:/Users/Valy/OneDrive/Desktop/ip_proiect/smart-house-builder/Frontend
+      Coverage enabled with v8
+
+ ❯ src/components/catalog/test/ProductCard.test.jsx (0 test)
+ ❯ src/components/catalog/test/SideBar.test.jsx (0 test)
+TypeError: Cannot read properties of undefined (reading 'then')
+    at fetchDevices (C:/Users/Valy/OneDrive/Desktop/ip_proiect/smart-house-builder/Frontend/src/pages/CatalogPage.jsx:40:22)
+    at C:/Users/Valy/OneDrive/Desktop/ip_proiect/smart-house-builder/Frontend/src/pages/CatalogPage.jsx:52:9
+    at commitHookEffectListMount (C:\Users\Valy\OneDrive\Desktop\ip_proiect\smart-house-builder\Frontend\node_modules\react-dom\cjs\react-dom.development.js:23189:26)
+    at commitPassiveMountOnFiber (C:\Users\Valy\OneDrive\Desktop\ip_proiect\smart-house-builder\Frontend\node_modules\react-dom\cjs\react-dom.development.js:24970:11)
+    at commitPassiveMountEffects_complete (C:\Users\Valy\OneDrive\Desktop\ip_proiect\smart-house-builder\Frontend\node_modules\react-dom\cjs\react-dom.development.js:24930:9)
+    at commitPassiveMountEffects_begin (C:\Users\Valy\OneDrive\Desktop\ip_proiect\smart-house-builder\Frontend\node_modules\react-dom\cjs\react-dom.development.js:24917:7)
+    at commitPassiveMountEffects (C:\Users\Valy\OneDrive\Desktop\ip_proiect\smart-house-builder\Frontend\node_modules\react-dom\cjs\react-dom.development.js:24905:3)
+    at flushPassiveEffectsImpl (C:\Users\Valy\OneDrive\Desktop\ip_proiect\smart-house-builder\Frontend\node_modules\react-dom\cjs\react-dom.development.js:27078:3)
+    at flushPassiveEffects (C:\Users\Valy\OneDrive\Desktop\ip_proiect\smart-house-builder\Frontend\node_modules\react-dom\cjs\react-dom.development.js:27023:14)
+    at commitRootImpl (C:\Users\Valy\OneDrive\Desktop\ip_proiect\smart-house-builder\Frontend\node_modules\react-dom\cjs\react-dom.development.js:26974:5)
+stderr | src/pages/CatalogPage.test.jsx > bara de cautare actualizeaza starea
+The above error occurred in the <CatalogPage> component:                                                                                                                            
+
+    at CatalogPage (C:/Users/Valy/OneDrive/Desktop/ip_proiect/smart-house-builder/Frontend/src/pages/CatalogPage.jsx:10:24)
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://reactjs.org/link/error-boundaries to learn more about error boundaries.
+
+ ✓ src/pages/CatalogPage.test.jsx (3 tests) 193ms
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯ Failed Suites 2 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/catalog/test/ProductCard.test.jsx [ src/components/catalog/test/ProductCard.test.jsx ]
+Error: Failed to resolve import "./ProductCard" from "src/components/catalog/test/ProductCard.test.jsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: C:/Users/Valy/OneDrive/Desktop/ip_proiect/smart-house-builder/Frontend/src/components/catalog/test/ProductCard.test.jsx:2:24
+  1  |  import { jsxDEV } from "react/jsx-dev-runtime";
+  2  |  import { render, screen } from "@testing-library/react";                                                                                                                    
+  3  |  import ProductCard from "./ProductCard";                                                                                                                                    
+     |                           ^                                                                                                                                                  
+  4  |  import { expect, test } from "vitest";                                                                                                                                      
+  5  |  const mockDevice = {                                                                                                                                                        
+ ❯ TransformPluginContext._formatLog node_modules/vite/dist/node/chunks/config.js:29003:43
+ ❯ TransformPluginContext.error node_modules/vite/dist/node/chunks/config.js:29000:14
+ ❯ normalizeUrl node_modules/vite/dist/node/chunks/config.js:27123:18
+ ❯ node_modules/vite/dist/node/chunks/config.js:27181:32
+ ❯ TransformPluginContext.transform node_modules/vite/dist/node/chunks/config.js:27149:4
+ ❯ EnvironmentPluginContainer.transform node_modules/vite/dist/node/chunks/config.js:28801:14
+ ❯ loadAndTransform node_modules/vite/dist/node/chunks/config.js:22670:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/components/catalog/test/SideBar.test.jsx [ src/components/catalog/test/SideBar.test.jsx ]
+Error: Failed to resolve import "./SideBar" from "src/components/catalog/test/SideBar.test.jsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: C:/Users/Valy/OneDrive/Desktop/ip_proiect/smart-house-builder/Frontend/src/components/catalog/test/SideBar.test.jsx:2:20
+  1  |  import { jsxDEV } from "react/jsx-dev-runtime";
+  2  |  import { render, screen, fireEvent } from "@testing-library/react";                                                                                                         
+  3  |  import Sidebar from "./SideBar";                                                                                                                                            
+     |                       ^                                                                                                                                                      
+  4  |  import { expect, test, vi } from "vitest";                                                                                                                                  
+  5  |  test("interactiunile utilizatorului actualizeaza corect filtrele", () => {                                                                                                  
+ ❯ TransformPluginContext._formatLog node_modules/vite/dist/node/chunks/config.js:29003:43
+ ❯ TransformPluginContext.error node_modules/vite/dist/node/chunks/config.js:29000:14
+ ❯ normalizeUrl node_modules/vite/dist/node/chunks/config.js:27123:18
+ ❯ node_modules/vite/dist/node/chunks/config.js:27181:32
+ ❯ TransformPluginContext.transform node_modules/vite/dist/node/chunks/config.js:27149:4
+ ❯ EnvironmentPluginContainer.transform node_modules/vite/dist/node/chunks/config.js:28801:14
+ ❯ loadAndTransform node_modules/vite/dist/node/chunks/config.js:22670:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+
+Vitest caught 1 unhandled error during the test run.                                                                                                                                
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.                                                                           
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯ Uncaught Exception ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+TypeError: Cannot read properties of undefined (reading 'then')
+ ❯ fetchDevices src/pages/CatalogPage.jsx:40:22
+     38|             }
+     39|
+     40|             fetch(url)
+       |                      ^
+     41|                 .then(response => response.json())
+     42|                 .then(data => {
+ ❯ src/pages/CatalogPage.jsx:52:9
+ ❯ commitHookEffectListMount node_modules/react-dom/cjs/react-dom.development.js:23189:26
+ ❯ commitPassiveMountOnFiber node_modules/react-dom/cjs/react-dom.development.js:24970:11
+ ❯ commitPassiveMountEffects_complete node_modules/react-dom/cjs/react-dom.development.js:24930:9
+ ❯ commitPassiveMountEffects_begin node_modules/react-dom/cjs/react-dom.development.js:24917:7
+ ❯ commitPassiveMountEffects node_modules/react-dom/cjs/react-dom.development.js:24905:3
+ ❯ flushPassiveEffectsImpl node_modules/react-dom/cjs/react-dom.development.js:27078:3
+ ❯ flushPassiveEffects node_modules/react-dom/cjs/react-dom.development.js:27023:14
+ ❯ commitRootImpl node_modules/react-dom/cjs/react-dom.development.js:26974:5
+
+This error originated in "src/pages/CatalogPage.test.jsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "bara de cautare actualizeaza starea". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.                                                                                                                         
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.                                                                  
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+
+
+ Test Files  2 failed | 1 passed (3)
+      Tests  3 passed (3)
+     Errors  1 error
+   Start at  18:04:34
+   Duration  3.44s (transform 501ms, setup 1.04s, import 405ms, tests 193ms, environment 6.09s)
+""
+
+**2. Răspuns AI:**
+"Nu te lăsa intimidat de "zidul" de text roșu. Log-ul este de fapt foarte prietenos și ne indică două mici probleme de asamblare pe care le rezolvăm imediat.
+
+Iată de ce au crăpat testele și cum reparăm totul în două minute:
+
+1. Problema de locație (Erorile cu Failed to resolve import)
+Din log, se vede clar calea: src/components/catalog/test/ProductCard.test.jsx.
+Ai creat un subfolder numit test/ în interiorul catalog/ și ai pus fișierele acolo. Fișierul tău de test încearcă să facă import ProductCard from "./ProductCard"; (adică "caută în același folder cu mine"), dar componenta reală este cu un folder mai sus!
+
+Cum rezolvi:
+
+Scoate ProductCard.test.jsx și SideBar.test.jsx din subfolderul test/.
+
+Pune-le direct în src/components/catalog/ (exact lângă componentele lor).
+
+Șterge subfolderul test/ din catalog (a rămas gol).
+
+2. Problema de "Muniție" la Fetch (Eroarea cu .then)
+Eroarea Cannot read properties of undefined (reading 'then') apare exact la testul "bara de cautare actualizeaza starea".
+De ce? În codul pe care ți l-am dat, am folosit globalThis.fetch.mockResolvedValueOnce(...). Cuvântul cheie este Once (o dată). Când pagina s-a încărcat, a consumat acea simulare. Când ai simulat scrierea în bara de căutare, componenta ta a încercat să facă un al doilea fetch! Pentru acest al doilea apel, testul nu mai avea date pregătite, a returnat undefined, iar când a ajuns la linia .then(), a dat eroare.
+
+Cum rezolvi:
+Deschide CatalogPage.test.jsx, mergi la ultimul test și șterge sufixul Once de la simulare, astfel încât să răspundă la infinit cu o listă goală pe durata acelui test. Codul va arăta așa:"
+
+```
+test('bara de cautare actualizeaza starea', () => {
+    // Am scos "Once" ca sa acopere toate apelurile fetch
+    globalThis.fetch.mockResolvedValue({ json: async () => [] });
+    render(<CatalogPage darkMode={false} />);
+    
+    // Verificam functionalitatea input-ului de search brand
+    const searchInput = screen.getByPlaceholderText("Search by brand (e.g. Philips)");
+    fireEvent.change(searchInput, { target: { value: 'Samsung' } });
+    
+    expect(searchInput.value).toBe('Samsung');
+});
+```
+
+**3. Evaluare & Recenzie:**
+* **Acuratețe:** ✅ Ok 
+* **Opinie personală:** Mi-a dat o directie buna, dupa care am continuat sa rulez si sa rezolv erorile care au mai aparut
+
+---
