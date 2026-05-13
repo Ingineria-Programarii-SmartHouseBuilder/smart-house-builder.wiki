@@ -11,9 +11,9 @@ Pentru o navigare facilă, proiectul a fost împărțit în 4 module principale.
 | Modul | Descriere / Responsabilitate | Scrum Master |
 | :--- | :--- | :--- |
 | **Modul 1** | [Catalog & Products] | **Leonte Alexandru-Valentin** |
-| **Modul 2** | [] | **Cavaleru Stefan** |
+| **Modul 2** | [Layout Builder] | **Cavaleru Stefan** |
 | **Modul 3** | [Social Hub] | **Ciobanu Andrei Robert** |
-| **Modul 4** | [] | **Sichim Petru** |
+| **Modul 4** | [Wizard Setup] | **Sichim Petru** |
 
 ---
 
@@ -36,7 +36,6 @@ Mai jos găsiți link-urile către jurnalele de prompt-uri ale fiecărui membru,
 * [[Documentatie AI - Bulgarescu Vlad]](Modul2-Vlad-AI-Log)
 * [[Documentatie AI - Covalciuc Luca]](Modul2-Luca-AI-Log)
 * [[Documentatie AI - Matrescu Andrei]](Modul2-Andrei-AI-Log)
-* [[Documentatie AI - Ciobotaru Dumitru]](Modul2-Dumitru-AI-Log)
 
 
 ### 🔹 Modul 3 (Scrum: Ciobanu Andrei Robert)
