@@ -6,25 +6,6 @@
 
 ## Log Interacțiuni
 
-### 🔹 [DATA] - [TITLU TASK, ex: Generare structură JSON]
-
-**1. Context & Prompt:**
-> "Aici introduci textul exact pe care l-ai trimis către AI"
-
-**2. Răspuns AI:**
-Aici pui răspunsul primit. Dacă este cod, folosește blocurile de mai jos:
-
-```limbaj_programare
-// Lipsește codul aici
-// Exemplu: console.log("Hello World");
-```
-
-**3. Evaluare & Recenzie:**
-* **Acuratețe:** [✅ Ok / ⚠️ Greșit / ❌ Incomplet]
-* **Opinie personală:** A fost util răspunsul? A înțeles contextul proiectului?
-* **Corecții aplicate:** Ce ai modificat manual la răspunsul AI-ului pentru a-l integra în proiect?
-
----
 
 ### 🔹 [05.05.2026] - [Restructurare Foldere]
 
@@ -133,6 +114,7 @@ vrei sa iti incarc fisierele de frontend?"
 ```
 npm install -D vitest jsdom @testing-library/react @testing-library/jest-dom @vitest/coverage-v8
 ```
+
 "2. Strategia de Testare
 Pentru a ajunge rapid la 80%, vom ataca trei direcții:
 
@@ -144,11 +126,14 @@ Testarea Integrării cu API: În CatalogPage.jsx, va trebui să facem un "Mock" 
 
 3. Configurarea în package.json
 Va trebui să adăugăm un script de test în fișierul principal:"
+
 ```
 "scripts": {
   "test": "vitest",
   "coverage": "vitest run --coverage"
 }```
+
+
 "De ce fișiere mai am nevoie?
 Dacă ai creat fișiere în folderele marcate în imaginea ta anterioară:
 
@@ -173,6 +158,7 @@ api/: Dacă ai mutat apelurile fetch într-un fișier separat (momentan ele sunt
 
 **2. Răspuns AI:**
 Perfect, Valy! Atunci situația este foarte clară. Vom scrie teste pentru componentele pe care le avem deja integrate în structura principală: CatalogPage.jsx, SideBar.jsx, ProductCard.jsx și NavBar.jsx.  Pentru a atinge pragul de 80% coverage, trebuie să testăm atât randarea vizuală, cât și logica din spatele lor (click-uri, fetch-uri, schimbări de stare).Iată pașii de execuție:1. Instalarea uneltelor (în folderul Frontend)Rulează această comandă pentru a instala tot ce avem nevoie:
+
 ```
 npm install -D vitest jsdom @testing-library/react @testing-library/jest-dom @vitest/coverage-v8
 ```
@@ -193,7 +179,9 @@ export default defineConfig({
   },
 })
 ```
+
 "Creează folderul Frontend/src/test/ și în el fișierul setup.js:"
+
 ```
 import '@testing-library/jest-dom';
 import { vi } from 'vitest';
@@ -201,8 +189,10 @@ import { vi } from 'vitest';
 // Mock pentru fetch (foarte important pentru CatalogPage)
 global.fetch = vi.fn();
 ```
+
 "4. Primul Test: ProductCard.test.jsx:"
-```jsx
+
+```
 import { render, screen } from '@testing-library/react';
 import ProductCard from './ProductCard';
 import { expect, test } from 'vitest';
