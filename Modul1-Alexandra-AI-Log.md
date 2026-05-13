@@ -2,12 +2,12 @@ Modul: 1
 Rol: Frontend + UX
 
 Log Interacțiuni
-🔹 [06.05.2026] - [Debug pornire cu docker]
+# 🔹 [06.05.2026] - [Debug pornire cu docker]
 
-Context & Prompt:
+## **Context & Prompt:**
 "am schimbat branch-ul si acum incerc sa dau run cu docker compose up --build. backend-ul merge, dar frontend-ul nu. primesc o eroare cu Vite. si am o eroare de "native binding" la Tailwind. cum schimb Dockerfile-ul sa functioneze?"
 
-Răspuns AI:
+## **Răspuns AI:**
 "Există două probleme principale care împiedică pornirea containerului de frontend după schimbarea branch-ului:
 
 
@@ -51,22 +51,20 @@ După ce ai salvat noul Dockerfile, rulează următoarea comandă pentru a forț
 docker compose up frontend`
 "
 
-Evaluare & Recenzie:
+## **Evaluare & Recenzie:**
 
 Acuratețe: ✅ Corect.
 
 Opinie personală:  Schimbarea versiunii a rezolvat eroarea.
 
-Corecții aplicate: Am schimbat fisierul Dockerfile si am curatat cache-ul Docker.
+# 🔹 [07.05.2026] - [Debug CSS files]
 
-🔹 [07.05.2026] - [Debug CSS files]
-
-Context & Prompt:
+## **Context & Prompt:**
 "im making the left sidebar in the builder page and im trying to make a double slider for the price range.i put the code in the CSS, but now when i go back to the products page the slider breaks there. why?"
 
-Răspuns AI:
+## **Răspuns AI:**
 "The "Why" behind the glitch
-When you navigate to the Builder page, it is "lazy-loaded". This means the browser doesn't load WizardSidebar.css until the moment you click that page. Once it loads, the browser injects those styles into the <head> of the website and they never leave.
+When you navigate to the Builder page, it is "lazy-loaded". This means the browser doesn't load WizardSidebar.css until the moment you click that page. Once it loads, the browser injects those styles into the \<head> of the website and they never leave.
 
 If you start on the Catalog, the Wizard's CSS hasn't been loaded yet, so the catalog looks fine. As soon as you visit the Wizard and go back, the Wizard's styles are now active globally and are fighting your catalog styles.
 
@@ -97,18 +95,18 @@ As soon as you move to the Builder, the browser downloads that extra CSS file, s
 
 Testing Tip: After you delete the global lines from WizardSidebar.css, open your browser's DevTools (F12), go to the Network tab, and check "Disable Cache." This will ensure you're seeing your CSS changes immediately as you navigate back and forth."
 
-Evaluare & Recenzie:
+## **Evaluare & Recenzie:**
 
 Acuratețe: ❌ 2/10.
 
 Opinie personală: Nu a rezolvat problema pe care o aveam dar m-a ajutat sa imi dau seama ca trebuie sa separ css-ul de la sidebar si de la wizardSidebar. Initial cel de la sidebar era direct in app.css iar cel de wizard era separat. Am facut un sidebar.css si de atunci nu au mai fost conflicte.
 
-🔹 [08.05.2026] - [Debug UI Catalog]
+# 🔹 [08.05.2026] - [Debug UI Catalog]
 
-Context & Prompt:
+## **Context & Prompt:**
 "am butoanele de sortare si grid/list view in pagina de catalog, dar textul 'Lowest price' este taiat si la butonanele de list/grid culorile sunt puse prost. Am incercat deja sa schimb dimensiunea si la container si la butoane sa fie aceeasi si tot un merge"
 
-Răspuns AI:
+## **Răspuns AI:**
 "To achieve the alignment seen in your UX art and fix the styling issues, you need to increase the width of the select element and ensure the buttons within the btn-group fill the entire vertical height of their container.
 
 Here is the updated code with the fixes:
@@ -161,18 +159,18 @@ Here is the updated code with the fixes:
     </div>
 "
 
-Evaluare & Recenzie:
+## **Evaluare & Recenzie:**
 
 Acuratețe: ⚖️ 5/10.
 
 Opinie personală: A functionat schimbarea de la lowest/highest price dar pentru butoane a trebuit sa rezolv manual problema.
 
-🔹 [09.05.2026] - [Testing: Integrare Vitest & Act Warnings]
+# 🔹 [09.05.2026] - [debug eroare act in teste]
 
-Context & Prompt:
+## **Context & Prompt:**
 "am adaugat testele pentru partea mea in CatalogPage.test.jsx. am dat npm test si am eroare la ceva "act". l-am adaugat dar primesc ReferenceError: act is not defined."
 
-Răspuns AI:
+## **Răspuns AI:**
 "Eroarea ReferenceError: act is not defined apare deoarece ai început să folosești funcția act în interiorul testelor, dar aceasta nu a fost adăugată în lista de importuri de la începutul fișierului.
 
 Eroarea ReferenceError: act is not defined apare deoarece ai început să folosești funcția act în interiorul testelor, dar aceasta nu a fost adăugată în lista de importuri de la începutul fișierului.
@@ -183,24 +181,36 @@ Iată cum trebuie să modifici prima linie din fișierul src/pages/CatalogPage.t
 Înlocuiește prima linie din fișier:
 ``import { render, screen, waitFor, fireEvent, act } from '@testing-library/react';``
 
+2. Verifică și ordinea în testul de List/Grid
+Asigură-te că testul tău de List/Grid folosește corect selectorul. Dacă eroarea persistă după import, verifică dacă listButton este găsit corect.
 
+După ce salvezi fișierul cu importul corectat, Vitest va re-rula testele automat și ar trebui să vezi mesajul 5 passed cu verde.
 "
-Evaluare & Recenzie:
+## **Evaluare & Recenzie:**
 
-Acuratețe: ✅ Corect. După importul corect, toate cele 8 teste au trecut cu succes.
+Acuratețe: ✅ Corect.
 
-Opinie personală: A fost critic să înțeleg că testele de frontend sunt foarte sensibile la formatarea textului (spații, unități de măsură).
+Opinie personală: Dupa corectiile facute testele au mers bine.
 
-🔹 [10.05.2026] - [Ajutor commit + push pe github]
+# 🔹 [10.05.2026] - [Ajutor commit + push pe github]
 
-Context & Prompt:
-"Am terminat modificările, am dat commit la o grămadă de fișiere care erau 'unversioned' în WebStorm, dar acum au dispărut din lista de commit. Nu înțeleg dacă au ajuns pe GitHub sau nu. Cum verific și cum mă asigur că nu suprascriu munca colegilor dacă dau push acum?"
+## **Context & Prompt:**
+"am dat commit pe webstorm la niste fisiere dar acum nu stiu unde gasesc butonul de push. pana acum am folosit doar commit and push"
 
-Răspuns AI:
-AI-ul mi-a explicat diferența dintre baza de date Git locală (Commit) și cea de pe server (Push). Analizând screenshot-ul meu cu branch-ul sortapi, mi-a explicat ce înseamnă simbolurile ↖ 1 (commit nou pe server) și ↗ 2 (commit-uri locale). Mi-a recomandat să dau Update Project (Pull) înainte de Push pentru a rezolva eventualele conflicte local.
+## **Răspuns AI:**
+"Iată cum dai Push acum din WebStorm:
 
-Evaluare & Recenzie:
+Varianta 1: Scurtătura de tastatură (Cea mai rapidă)
+Apasă Ctrl + Shift + K. Se va deschide o fereastră care îți arată exact ce commit-uri urmează să trimiți. Verifică-le și apasă butonul Push.
 
-Acuratețe: ✅ Corect. Am urmat ordinea: Commit local -> Pull (pentru sincronizare) -> Push.
+Varianta 2: Din meniul principal
+Mergi sus la meniul Git -> Push....
 
-Opinie personală: Acest log m-a ajutat să nu fac greșeli critice de Git care ar fi putut șterge munca echipei la merge.
+Varianta 3: Din fereastra Git Log
+În imaginea a doua, unde vezi lista branch-urilor, poți da click dreapta pe branch-ul tău (sortapi) și să selectezi Push...."
+
+## **Evaluare & Recenzie:**
+
+Acuratețe: ✅ Corect.
+
+Opinie personală: A functionat si am invatat mai bine cum sa folosesc webstorm.
