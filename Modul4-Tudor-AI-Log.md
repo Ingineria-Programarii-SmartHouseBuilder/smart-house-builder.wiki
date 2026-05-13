@@ -4,33 +4,8 @@
 
 ---
 
-## Log Interacțiuni
-
-### 🔹 [DATA] - [TITLU TASK, ex: Generare structură JSON]
-
-**1. Context & Prompt:**
-> "Aici introduci textul exact pe care l-ai trimis către AI"
-
-**2. Răspuns AI:**
-Aici pui răspunsul primit. Dacă este cod, folosește blocurile de mai jos:
-
-```limbaj_programare
-// Lipsește codul aici
-// Exemplu: console.log("Hello World");
-```
-
-**3. Evaluare & Recenzie:**
-* **Acuratețe:** [✅ Ok / ⚠️ Greșit / ❌ Incomplet]
-* **Opinie personală:** A fost util răspunsul? A înțeles contextul proiectului?
-* **Corecții aplicate:** Ce ai modificat manual la răspunsul AI-ului pentru a-l integra în proiect?
-
----
-
-### 🔹 [DATA] - [URMĂTORUL TASK]
-(Repetă structura de mai sus pentru fiecare interacțiune nouă)
-
 # First Sprint
-### 🔹 [DATA] - [TITLU TASK, ex: Generare structură JSON]
+### 🔹 [TITLU TASK: Generare structură JSON]
 **1. Context & Prompt:**
 >“Uite acest exemplu de clasa record pentru specificatiile unor produse smart.
 (exemplu)
@@ -54,7 +29,7 @@ power_consumption_w: Schimba din String in Integer. Puterea in wati este o valoa
 
 # Second Sprint
 
-### 🔹 [DATA] - [TITLU TASK, ex: Generare structură JSON]
+### 🔹 [TITLU TASK: Populare baza de date pentru testing]
 **1. Context & Prompt:**
 >populeaza baza de date cu cate 3 deviceuri pentru fiecare categorie, preferabil deviceurile sa fie cat mai unice.
 
@@ -82,23 +57,23 @@ VALUES
 ***
 
 # Third Sprint
-
+### 🔹 [TITLU TASK: Algoritm de sugestii device-uri]
 
 ## Algoritmul de sugestii
 > [!NOTE]
 > **Avand deja un algoritm functional dar care putea fi imbunatatit. Discutie pentru a stabili cea mai buna abordare asupra bugetului**
 
-### Prompt1 :
+**Context & Prompt 1:**
 
 
-cred ca mi s ar parea mai logic asa:
+>cred ca mi s ar parea mai logic asa:
 ia cel mai ieftina camera, cel mai ieftin senzor si cel mai ieftin hub, verifica <=bugetul, daca da, trece la urmatoarea grupa,
 a doua cea mai ieftina camera, al doilea cel mai ieftin senzor si al doilea cel mai ieftin hub, verifica din nou cu bugetul
-si tot asa pana ori nu mai sunt bani ori nu mai are deviceuri
+si tot asa pana ori nu mai sunt bani ori nu mai are deviceuri. 
+In acelasi timp, ma gandesc ca poate el nu vrea sa puna doar o camera sa zicem, deci nu stiu daca e chiar bine, tu ce parere ai de ideea mea?
 
-in acelasi timp, ma gandesc ca poate el nu vrea sa puna doar o camera sa zicem, deci nu stiu daca e chiar bine, tu ce parere ai de ideea mea?
+**Răspuns AI:**
 
-### Raspuns:
 Salut! Ideea ta este foarte logica din punct de vedere matematic si algoritmic. Fix in stilul asta de "runde" (Round-Robin) functioneaza codul pe care l-am scris mai devreme.
 
 Dar ai pus punctul pe "i" la final: comportamentul uman la cumparaturi schimba datele problemei. Daca aplicam logica "a doua cea mai ieftina camera in runda 2", ne lovim de niste capcane majore de UX (User Experience) din viata reala:
@@ -122,10 +97,11 @@ Puterea e la client: El va vedea in acel meniu generat de React: "Uite, ai buget
 
 In felul acesta, algoritmul tau isi face treaba perfect (ii ofera doar lucruri compatibile cu Alexa/Apple si care intra in suma de 1500 EUR), dar clientul nu se simte fortat sa cumpere ceva exact cum i-a dictat un robot, ci simte ca are libertate de alegere.
 
-### Prompt2 :
-da dar uite sa zicem ca din cauza modului in care e facut algoritmul acum, asta recomanda o camera de 100 de lei, dar apoi pe cea de 110 nu o mai recomanda ca nu mai are bani, ceea ce e putin absurd mi se pare ca na sunt 10 lei, o diferenta foarte mica
+**Context & Prompt 2:**
+>da dar uite sa zicem ca din cauza modului in care e facut algoritmul acum, asta recomanda o camera de 100 de lei, dar apoi pe cea de 110 nu o mai recomanda ca nu mai are bani, ceea ce e putin absurd mi se pare ca na sunt 10 lei, o diferenta foarte mica
 
-### Raspuns :
+**Răspuns AI:**
+
 Ai extrem de mare dreptate și ai pus degetul pe o problemă clasică de arhitectură a aplicațiilor de e-commerce! Ceea ce ai observat tu se numește "problema selecției absolute".
 
 Dacă noi scădem din buget prețul întreg pentru fiecare produs pe care i-l arătăm pe ecran, algoritmul presupune că utilizatorul le va cumpăra pe toate (și pe cea de 100 lei, și pe cea de 110 lei). În realitate, așa cum ai spus, el vrea să vadă opțiunile pe ecran ca să aleagă una dintre ele.
@@ -139,9 +115,10 @@ Algoritmul ia cel mai ieftin produs din fiecare categorie (ex: Camera la 100 RON
 
 Oprim algoritmul la maxim 3 opțiuni pe fiecare categorie. Dacă are 10 camere în baza de date, îi dăm doar top 3 cele mai bune care îi încap în buget, ca să nu aibă un ecran kilometric (un om are nevoie de opțiuni, nu de confuzie).
 
-### APPROVE 👍 
+>### APPROVE 👍 
 
-### Raspuns :
+**Răspuns AI:**
+
 Iată metoda buildBalancedSetupWithinBudget rescrisă pentru a implementa această "Magie a Upgrade-urilor":
 
 ```JAVA
@@ -221,10 +198,15 @@ private List<HardwareDevice> buildBalancedSetupWithinBudget(List<HardwareDevice>
     }
 ```
 
+**3. Evaluare & Recenzie:**
+* **Acuratețe:** ✅ Ok
+* **Opinie personală:** A fost util, avea sugestii bune de imbunatatire a codului pe care deja il facusem
+* **Corecții aplicate:** Inainte de a imi da cod, discutam destul de mult, deci era pus in tema si nu facea greseli
+
 ## Clasa de test pentru algoritmul de sugestii
 
-### Prompt :
-ok deci asta e codul:
+**Context & Prompt:**
+>ok deci asta e codul:
 
 ``` JAVA
 package gr.A4.SmartHouseBuilder.service;
@@ -266,9 +248,10 @@ private Map<String, String> parseCriteriaString(String text) {
 .....
 ```
 
-poti sa mi faci o clasa de test pentru el?
+>poti sa mi faci o clasa de test pentru el?
 
-### Raspuns:
+**Răspuns AI:**
+
 Salut! Am pregatit clasa de test pentru algoritmul tau. Am folosit standardul din industrie pentru aplicatiile Spring Boot: JUnit 5 impreuna cu Mockito pentru a simula baza de date (repository-ul), astfel incat testele sa ruleze rapid si independent.
 
 Am creat teste care verifica cele mai importante functionalitati introduse:
@@ -405,3 +388,9 @@ class DeviceSuggestionAlgorithmServiceTest {
     }
 }
 ```
+
+**3. Evaluare & Recenzie:**
+* **Acuratețe:** ⚠️ Greșit & ❌ Incomplet
+* **Opinie personală:** Desi a fost util, mai facea greseli, iar primele versiuni aveau coverage cam mic
+* **Corecții aplicate:** Am rezolvat multiple erori de comiplare/runtime
+
