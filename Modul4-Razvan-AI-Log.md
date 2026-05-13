@@ -291,7 +291,7 @@ Sa implementeze complet integrare partii de Backend cu cea de Frontend
 ## Raspuns
 
 Perfect! Văd structura frontend-ului. Iată cum să integrezi serviciile din backend:
-## Structura recomandată:
+Structura recomandată:
 ``` 
 echipa2/src/
   ├── services/
