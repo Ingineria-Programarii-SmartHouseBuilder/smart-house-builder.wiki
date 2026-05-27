@@ -613,3 +613,93 @@ Java
 * **Acuratețe:** ✅ Ok
 * **Opinie personală:** Răspunsul a fost extrem de util, clar și direct la obiect. AI-ul a sesizat din prima secundă ierarhia JSON-ului (faptul că datele despre produs erau imbricate sub nodul device) și a rezolvat eficient maparea.
 * **Corecții aplicate:** Am integrat codul în fișierul SetupWizard.jsx din subpachetul de frontend, asigurându-mă că importul hook-ului de stare globală (useWizardStore) este corect rezolvat.
+
+
+### 🔹 May 22 at 5:54 PM - Improvement la agent-ul AI
+**Model agent: Gemini Apps**
+
+**1. Context & Prompt:**
+> Prompted cum as putea sa fac cautarea in baza de date mai randomizata, stiu ca profu a zis ca vrea sa pun agentul ai sa apeleze tool-urile de cautare de mai multe ori (aprox. 10)
+
+
+**2. Răspuns AI:**
+Ideea profesorului este foarte bună și se numește în domeniu "Exploratory Search". Scopul este ca agentul să nu se blocheze într-o singură interpretare a dorinței tale, ci să "exploreze" mai multe unghiuri (de exemplu: un unghi axat pe buget, unul pe confort, altul pe securitate etc.).
+
+Ca să faci asta să funcționeze fără să încarci serverul inutil, trebuie să transformi systemPrompt-ul tău dintr-unul "pasiv" (doar răspunde) într-unul "explorator" (investighează).
+
+Iată cum poți implementa asta:
+1. Actualizează Prompt-ul de Sistem (Core Strategy)
+
+Trebuie să îi spui explicit AI-ului că misiunea lui este să adune o diversitate mare de opțiuni, nu doar să găsească prima potrivire.
+
+În SimpleAiService.java, actualizează systemPrompt-ul astfel:
+
+String systemPrompt = """
+    You are an AI Smart Home Store Explorer. 
+    Your goal is to provide the user with the most diverse and high-quality product recommendations.
+    
+    EXPLORATION STRATEGY:
+    1. To ensure high quality, perform 5-10 distinct search operations using your tools.
+    2. Vary your search angles: 
+       - Search for budget-friendly options.
+       - Search for premium/high-end options.
+       - Search for different categories (Security, Energy, Comfort, Entertainment).
+       - Search using different keywords related to the user's request.
+    3. Aggregate all results from these multiple searches.
+    4. Eliminate duplicates.
+    5. Return the final unique list of IDs as a JSON array.
+    
+    CRITICAL: Do not just search once! Call the search tools multiple times with 
+    different parameters to broaden the discovery.
+    """;
+
+2. Asigură-te că DeviceTools suportă "Multi-Angle"
+
+Pentru ca AI-ul să poată face acele căutări diverse, DeviceTools trebuie să îi ofere suficiente opțiuni. Dacă ai doar o funcție de search, AI-ul va fi limitat.
+
+Asigură-te că în DeviceTools.java ai metode care permit unghiuri diferite:
+
+@Tool(description = "Search devices by category")
+public List<HardwareDevice> searchByCategory(Integer categoryId) { ... }
+
+@Tool(description = "Search devices by price range")
+public List<HardwareDevice> searchByPriceRange(Double min, Double max) { ... }
+
+@Tool(description = "Search devices by keyword")
+public List<HardwareDevice> searchByKeyword(String keyword) { ... }
+
+3. De ce AI-ul va face asta?
+
+Când AI-ul vede în systemPrompt instrucțiunea "Perform 5-10 distinct search operations", mecanismul de Tool Calling din Spring AI va înțelege că trebuie să "înșiruiască" apelurile.
+
+    Cum va arăta execuția: 1. AI-ul va apela searchByKeyword("camera"). 2. Primește rezultatele. 3. AI-ul va apela searchByCategory(1) (Security). 4. Primește rezultatele. 5. AI-ul va apela searchByPriceRange(0, 100). 6. ... și tot așa.
+
+4. Sfat pentru a evita "spam-ul" (Limitarea)
+
+Dacă profesorul insistă pe numărul "10", AI-ul s-ar putea să consume multe token-uri. Poți adăuga în codul tău o mică limitare în searchWithAgent pentru a fi sigură că nu rulează la infinit:
+
+// În SimpleAiService.java, înainte de call()
+// Spring AI permite configurarea numărului maxim de tool-calls într-o singură iterație
+var response = chatClient.prompt()
+        .system(systemPrompt)
+        .user(userMessage)
+        .tools(deviceTools)
+        .options(OpenAiChatOptions.builder().withMaxToolCalls(10).build()) // <--- Aici forțezi limita
+        .call()
+        .content();
+
+5. Verificarea cu SonarLint
+
+Acum că ai instalat SonarLint, fii atentă la un lucru: când vei avea multe apeluri de tip tools și variabile stocate, s-ar putea să primești avertismente de tip "Cognitive Complexity" (metoda e prea lungă/complexă).
+
+    Dacă SonarLint îți dă "Code Smell": Înseamnă că metoda searchWithAgent a devenit prea complicată.
+    Rezolvarea: Extrage logica de "agregare a rezultatelor" într-o metodă privată separată (de exemplu private List<Long> mergeResults(...)). Asta va face codul să fie perfect curat pentru profesor și pentru SonarLint!
+
+Vrei să încercăm să implementăm și o metodă de mergeResults ca să arate codul tău foarte profesionist în fața profesorului?
+
+
+
+**3. Evaluare & Recenzie:**
+* **Acuratețe:** ✅ Ok
+* **Opinie personală:** Răspunsul a oferit o fundație excelentă pentru înțelegerea conceptului de "Exploratory Search". Discuțiile ulterioare au fost decisive si au rezolvat problema transferului de date între module fără a compromite integritatea bazei de date. Explicațiile tehnice despre cum să evit "diluarea contextului" în prompturi au fost esențiale pentru calitatea rezultatelor.
+* **Corecții aplicate:** Am rafinat systemPrompt-ul pentru a echilibra autonomia AI-ului cu instrucțiunile stricte ale utilizatorului, păstrând în același timp "legenda" categoriilor pentru precizie maximă.
