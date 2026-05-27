@@ -703,3 +703,133 @@ Vrei să încercăm să implementăm și o metodă de mergeResults ca să arate 
 * **Acuratețe:** ✅ Ok
 * **Opinie personală:** Răspunsul a oferit o fundație excelentă pentru înțelegerea conceptului de "Exploratory Search". Discuțiile ulterioare au fost decisive si au rezolvat problema transferului de date între module fără a compromite integritatea bazei de date. Explicațiile tehnice despre cum să evit "diluarea contextului" în prompturi au fost esențiale pentru calitatea rezultatelor.
 * **Corecții aplicate:** Am rafinat systemPrompt-ul pentru a echilibra autonomia AI-ului cu instrucțiunile stricte ale utilizatorului, păstrând în același timp "legenda" categoriilor pentru precizie maximă.
+
+
+
+### 🔹 May 23 at 6:43 PM - Creare clase de test
+**Model agent: Gemini Apps**
+
+**1. Context & Prompt:**
+> Prompted bun acum fa o clasa de test pentru: Backend/src/main/java/gr/A4/SmartHouseBuilder/tools/DeviceTools.java
+
+
+**2. Răspuns AI:**
+Pentru a testa clasa DeviceTools.java, vom folosi o abordare mult mai simplă și mai rapidă decât la Controller.
+
+Deoarece DeviceTools este un serviciu care comunică doar cu baza de date (HardwareDeviceRepository), nu avem nevoie să pornim contextul de Spring sau filtrele de securitate. Vom scrie un test unitar pur folosind Mockito. Astfel, testele vor rula instantaneu, iar SonarLint va fi foarte mulțumit.
+
+Creează fișierul DeviceToolsTest.java în src/test/java/gr/A4/SmartHouseBuilder/tools/ și adaugă următorul cod:
+
+package gr.A4.SmartHouseBuilder.tools;
+
+import gr.A4.SmartHouseBuilder.model.HardwareDevice;
+import gr.A4.SmartHouseBuilder.repository.HardwareDeviceRepository;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.Mockito.*;
+
+@ExtendWith(MockitoExtension.class) // Folosim Mockito simplu, fără a încărca tot Spring-ul
+class DeviceToolsTest {
+
+    @Mock
+    private HardwareDeviceRepository deviceRepository;
+
+    @InjectMocks
+    private DeviceTools deviceTools;
+
+    private List<HardwareDevice> mockDevices;
+
+    @BeforeEach
+    void setUp() {
+        // Creăm o listă de 15 dispozitive false pentru a testa dacă funcționează limitarea de 10
+        mockDevices = new ArrayList<>();
+        for (long i = 1; i <= 15; i++) {
+            HardwareDevice device = new HardwareDevice();
+            device.setId(i);
+            device.setName("Smart Device " + i);
+            mockDevices.add(device);
+        }
+    }
+
+    @Test
+    void searchByCategory_ReturnsMax10Devices() {
+        // Arrange
+        Integer categoryId = 10; // TV
+        // Când se apelează baza de date, returnăm lista de 15
+        when(deviceRepository.findTop50ByCategoryId(categoryId)).thenReturn(mockDevices);
+
+        // Act
+        List<HardwareDevice> result = deviceTools.searchByCategory(categoryId);
+
+        // Assert
+        assertEquals(10, result.size(), "Trebuie să returneze maxim 10 elemente, datorită limitei din tool.");
+        verify(deviceRepository, times(1)).findTop50ByCategoryId(categoryId);
+    }
+
+    @Test
+    void searchByCategory_ReturnsEmptyList_WhenNoDevicesFound() {
+        // Arrange
+        Integer categoryId = 99; // Categorie inexistentă
+        when(deviceRepository.findTop50ByCategoryId(categoryId)).thenReturn(new ArrayList<>());
+
+        // Act
+        List<HardwareDevice> result = deviceTools.searchByCategory(categoryId);
+
+        // Assert
+        assertTrue(result.isEmpty(), "Lista trebuie să fie goală dacă nu s-au găsit produse în baza de date.");
+    }
+
+    @Test
+    void searchByBudget_ReturnsAvailableDevices_WhenLessThan10() {
+        // Arrange
+        Double budget = 150.0;
+        // Simulăm cazul în care găsim doar 5 produse în buget (mai puțin de 10)
+        List<HardwareDevice> smallList = mockDevices.subList(0, 5); 
+        when(deviceRepository.findTop50ByPriceLessThanEqual(budget)).thenReturn(smallList);
+
+        // Act
+        List<HardwareDevice> result = deviceTools.searchByBudget(budget);
+
+        // Assert
+        assertEquals(5, result.size(), "Trebuie să returneze toate cele 5 elemente găsite.");
+        verify(deviceRepository, times(1)).findTop50ByPriceLessThanEqual(budget);
+    }
+
+    @Test
+    void searchByBrand_ReturnsMax10Devices() {
+        // Arrange
+        String brand = "Samsung";
+        when(deviceRepository.findTop50ByBrandIgnoreCase(brand)).thenReturn(mockDevices);
+
+        // Act
+        List<HardwareDevice> result = deviceTools.searchByBrand(brand);
+
+        // Assert
+        assertEquals(10, result.size());
+        verify(deviceRepository, times(1)).findTop50ByBrandIgnoreCase(brand);
+    }
+}
+
+De ce este acest test perfect organizat:
+
+    Fără bătăi de cap cu Securitatea: Observi că lipsește @WebMvcTest și addFilters = false. Deoarece testăm o clasă cu logică simplă de afaceri, @ExtendWith(MockitoExtension.class) este suficient. Asta face ca testul să se execute în câteva milisecunde.
+    Acoperă limitarea (Limit 10): Logica ta specială (.limit(10)) din fișierul original este testată riguros. Injectăm 15 obiecte de mock și verificăm dacă codul returnează exact 10 (assertEquals(10, result.size())).
+    Acoperă listele mici: La testul searchByBudget, verificăm dacă logica nu crapă în situația în care baza de date întoarce mai puțin de 10 rezultate (ex: 5).
+    Verifică repository-ul: Folosind verify(...) ne asigurăm că metoda ta apelează exact funcția de care are nevoie din HardwareDeviceRepository, prevenind astfel orice cod șters sau comentat din greșeală în viitor.
+
+Această clasă ar trebui să îți aducă "Coverage-ul" pentru DeviceTools.java aproape de 100%! Spune-mi dacă mai ai nevoie și de alte teste.
+
+**3. Evaluare & Recenzie:**
+* **Acuratețe:** ✅ Ok
+* **Opinie personală:** Răspunsul a fost foarte eficient, propunând o abordare de testare unitară "pură" (folosind MockitoExtension), care este mult mai rapidă și mai robustă decât testarea de integrare. Explicația privind diferența dintre un test care încarcă tot contextul Spring și unul care folosește mock-uri a fost esențială pentru menținerea unei viteze mari de build și execuție în CI/CD (SonarQube).
+* **Corecții aplicate:** Testele au acoperit atât situațiile de succes (listă plină), cât și cazurile de eroare (listă goală sau listă sub limita de 10 elemente), asigurând un procent de Branch Coverage ridicat, conform standardelor cerute de SonarLint.
