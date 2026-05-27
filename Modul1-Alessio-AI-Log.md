@@ -114,91 +114,236 @@ deviceRepository.save(device);
 
 ---
 
-### 🔹 [DATA] - [TITLU TASK, ex: Generare structură JSON]
+### 🔹 [25 mai 2026] - [Structură pentru extragerea specificațiilor în JSON]
 
 **1. Context & Prompt:**
-> "Aici introduci textul exact pe care l-ai trimis către AI"
+> pe langa parserele pe care le-am facut am de facut si pentru coloana specificatii sa scoata din xml si sa populeze baza de date, trebuie sa fie json si trebuie pentru fiecare categorie imi parte imi poti da o structura exemplu ca si idee?
 
 **2. Răspuns AI:**
-Aici pui răspunsul primit. Dacă este cod, folosește blocurile de mai jos:
+Pentru specifications, cel mai bine este să nu pui toată logica direct în fiecare parser, ci să faci o clasă separată care construiește JSON-ul în funcție de categorie.
 
-```limbaj_programare
-// Lipsește codul aici
-// Exemplu: console.log("Hello World");
+Fluxul ar trebui să fie:
+Parser XML
+    -> extrage title, description, categoryId
+    -> apelează SpecificationMapper
+    -> pune rezultatul în DeviceImportDto
+    -> DeviceImportService salvează în devices.specifications
+
+În parser ar trebui să ai doar ceva de genul:
+
+```Java
+dto.setSpecifications(
+        SpecificationMapper.buildSpecifications(
+                categoryId,
+                xmlItem.title,
+                xmlItem.description
+        )
+);
 ```
+Iar SpecificationMapper poate decide după categoryId:
+
+```Java
+public class SpecificationMapper {
+
+    public static Map<String, Object> buildSpecifications(Integer categoryId, String title, String description) {
+        if (categoryId == null) {
+            return null;
+        }
+
+        String text = normalize(title + " " + description);
+
+        return switch (categoryId) {
+            case 13 -> buildBulbSpecifications(text);
+            case 7 -> buildPlugSpecifications(text);
+            case 8 -> buildSensorSpecifications(text);
+            case 5 -> buildHubSpecifications(text);
+            default -> null;
+        };
+    }
+}
+```
+Pentru becuri, JSON-ul poate fi:
+```JSON
+{
+  "power_w": "-",
+  "brightness_lumens": "-",
+  "color_temperature_k": "-",
+  "socket_type": "-",
+  "is_rgb": "-",
+  "length_m": "-"
+}
+```
+Pentru prize:
+```JSON
+{
+  "max_current_a": "-",
+  "max_power_w": "-",
+  "has_energy_monitoring": "-",
+  "number_of_sockets": "-"
+}
+```
+Pentru senzori:
+```JSON
+{
+  "sensor_target": "-",
+  "battery_type": "-",
+  "operating_temperature_c": "-",
+  "detection_range_m": "-"
+}
+```
+Pentru hub-uri
+```JSON
+{
+  "max_supported_devices": "-",
+  "has_ethernet_port": "-",
+  "built_in_siren": "-"
+}
+```
+Unde găsești valori clare în titlu sau descriere, le completezi. Unde nu găsești, lași "-".
 
 **3. Evaluare & Recenzie:**
-* **Acuratețe:** [✅ Ok / ⚠️ Greșit / ❌ Incomplet]
-* **Opinie personală:** A fost util răspunsul? A înțeles contextul proiectului?
-* **Corecții aplicate:** Ce ai modificat manual la răspunsul AI-ului pentru a-l integra în proiect?
+* **Acuratețe:** [✅ Ok ]
+* **Opinie personală:** Răspunsul a fost util pentru că mi-a dat o structură clară: parserul citește XML-ul, iar SpecificationMapper construiește JSON-ul.
+* **Corecții aplicate:** Am adaptat ulterior structura, împărțind mapperul în extractoare separate pe categorii și adăugând sourceStore, deoarece magazinele aveau formate diferite.
 
 ---
 
-sablon wiki pe git:
-
-### 🔹 [DATA] - [TITLU TASK, ex: Generare structură JSON]
+### 🔹 [26 mai 2026] - [Refactorizare SpecificationMapper în extractoare separate]
 
 **1. Context & Prompt:**
-> "Aici introduci textul exact pe care l-ai trimis către AI"
+> specificationMpper ul devide mult prea mare iar xml urile difera dde la un site la altul, vreau sa ma ajuti sa impartim in mai multe clase ca asa sa putem lucra mai multi 
 
 **2. Răspuns AI:**
-Aici pui răspunsul primit. Dacă este cod, folosește blocurile de mai jos:
+Da, acum are sens să nu mai țineți totul într-un SpecificationMapper uriaș. Cel mai bun mod este să îl spargeți în clase separate pe categorii.
 
-```limbaj_programare
-// Lipsește codul aici
-// Exemplu: console.log("Hello World");
+SpecificationMapper ar trebui să rămână doar ca router:
+
+```Java
+public class SpecificationMapper {
+
+    public static Map<String, Object> buildSpecifications(
+            Integer categoryId,
+            String title,
+            String description,
+            String sourceStore
+    ) {
+        if (categoryId == null) {
+            return null;
+        }
+
+        return switch (categoryId) {
+            case 2 -> ExtensionCordSpecificationExtractor.extract(title, description, sourceStore);
+            case 5 -> HubSpecificationExtractor.extract(title, description, sourceStore);
+            case 7 -> PlugSpecificationExtractor.extract(title, description, sourceStore);
+            case 8 -> SensorSpecificationExtractor.extract(title, description, sourceStore);
+            case 13 -> BulbSpecificationExtractor.extract(title, description, sourceStore);
+            default -> GenericSpecificationExtractor.empty();
+        };
+    }
+}
 ```
 
+Structura recomandată:
+
+service/parser/specifications
+    SpecificationMapper.java
+    SpecificationUtils.java
+    BulbSpecificationExtractor.java
+    PlugSpecificationExtractor.java
+    SensorSpecificationExtractor.java
+    HubSpecificationExtractor.java
+    ExtensionCordSpecificationExtractor.java
+    CameraSpecificationExtractor.java
+    MonitorSpecificationExtractor.java
+    RouterSpecificationExtractor.java
+
+Fiecare extractor are o metodă statică:
+
+```Java
+public static Map<String, Object> extract(String title, String description, String sourceStore) {
+    String text = SpecificationUtils.normalize(title + " " + description);
+
+    Map<String, Object> specs = SpecificationUtils.base(
+            "camp_1",
+            "camp_2",
+            "camp_3"
+    );
+
+    return specs;
+}
+```
+Iar metodele comune, cum ar fi normalize, containsAny, base, putIfFound, trebuie puse în SpecificationUtils, ca să nu fie duplicate.
+
 **3. Evaluare & Recenzie:**
-* **Acuratețe:** [✅ Ok / ⚠️ Greșit / ❌ Incomplet]
-* **Opinie personală:** A fost util răspunsul? A înțeles contextul proiectului?
-* **Corecții aplicate:** Ce ai modificat manual la răspunsul AI-ului pentru a-l integra în proiect?
+* **Acuratețe:** [✅ Ok ]
+* **Opinie personală:** A fost util pentru organizarea codului și pentru împărțirea muncii între colegi.
+* **Corecții aplicate:** Am creat package-ul service/parser/specifications și am început să mut logica în extractoare separate. Au apărut probleme de package între specification și specifications, pe care le-am corectat manual.
 
 ---
 
-sablon wiki pe git:
 
-### 🔹 [DATA] - [TITLU TASK, ex: Generare structură JSON]
+### 🔹 [26 mai 2026] - [Filtrare produse greșite din categoria monitoare]
 
 **1. Context & Prompt:**
-> "Aici introduci textul exact pe care l-ai trimis către AI"
+> vreau de la vonmag categoria 6 să scot produsele ce nu sunt monitoare ceea ce am facut pana acum nu extrage foarte bine din xml
 
 **2. Răspuns AI:**
-Aici pui răspunsul primit. Dacă este cod, folosește blocurile de mai jos:
+Produsele acestea nu par să fie „monitoare smart” în sensul categoriei voastre 6. Sunt în mare parte videointerfoane, posturi interioare/exterioare, kituri videointerfon și panouri de apel. Eu le-aș scoate complet din import, nu le-aș muta în altă categorie existentă, pentru că nu aveți categorie pentru videointerfoane.
 
-```limbaj_programare
-// Lipsește codul aici
-// Exemplu: console.log("Hello World");
+În VonMagParser, în metoda:
+
+```Java
+private boolean isVonMagAccessoryOrJunk(StoreXmlItem item)
 ```
+adaugi la început:
 
+```Java
+/*
+ * VonMag: eliminam videointerfoanele / interfoanele / posturile de apel.
+ * Acestea nu sunt monitoare smart in sensul categoriei 6.
+ */
+if (containsAny(title,
+        "videointerfon",
+        "video interfon",
+        "interfon",
+        "post videointerfon",
+        "post interior videointerfon",
+        "post exterior videointerfon",
+        "post de interior video",
+        "post de exterior videointerfon",
+        "post de apel video",
+        "panou de apel video",
+        "panoul de apel video",
+        "panou exterior videointerfon",
+        "panou interior suplimentar",
+        "modul statie usa video interfon",
+        "kit videointerfon",
+        "kit video-interfon",
+        "kit videointerfon ip",
+        "kit video interfon",
+        "set videointerfon",
+        "hk set videointerfon",
+        "hk monitor videointerfon",
+        "monitor videointerfon"
+)) {
+    return true;
+}
+```
+După reimport, verifici cu:
+
+```SQL
+SELECT id, name, category_id
+FROM devices
+WHERE LOWER(name) LIKE '%videointerfon%'
+   OR LOWER(name) LIKE '%interfon%'
+   OR LOWER(name) LIKE '%post interior%'
+   OR LOWER(name) LIKE '%post exterior%'
+   OR LOWER(name) LIKE '%panou de apel%';
+```
 **3. Evaluare & Recenzie:**
-* **Acuratețe:** [✅ Ok / ⚠️ Greșit / ❌ Incomplet]
-* **Opinie personală:** A fost util răspunsul? A înțeles contextul proiectului?
-* **Corecții aplicate:** Ce ai modificat manual la răspunsul AI-ului pentru a-l integra în proiect?
+* **Acuratețe:** [✅ Ok ]
+* **Opinie personală:** Răspunsul a fost util pentru că mi-a arătat că problema trebuie rezolvată în parserul specific magazinului, nu în CategoryMapper.
+* **Corecții aplicate:** Am adaptat lista de cuvinte-cheie și pentru alte feed-uri, cum ar fi Rovision și CaseSmart, unde apăreau produse similare.
 
 ---
 
-sablon wiki pe git:
-
-### 🔹 [DATA] - [TITLU TASK, ex: Generare structură JSON]
-
-**1. Context & Prompt:**
-> "Aici introduci textul exact pe care l-ai trimis către AI"
-
-**2. Răspuns AI:**
-Aici pui răspunsul primit. Dacă este cod, folosește blocurile de mai jos:
-
-```limbaj_programare
-// Lipsește codul aici
-// Exemplu: console.log("Hello World");
-```
-
-**3. Evaluare & Recenzie:**
-* **Acuratețe:** [✅ Ok / ⚠️ Greșit / ❌ Incomplet]
-* **Opinie personală:** A fost util răspunsul? A înțeles contextul proiectului?
-* **Corecții aplicate:** Ce ai modificat manual la răspunsul AI-ului pentru a-l integra în proiect?
-
----
-
-### 🔹 [DATA] - [URMĂTORUL TASK]
-(Repetă structura de mai sus pentru fiecare interacțiune nouă)
