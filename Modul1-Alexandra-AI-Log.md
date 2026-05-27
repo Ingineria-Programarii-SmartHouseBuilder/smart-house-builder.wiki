@@ -18,7 +18,8 @@ Eroare de Native Binding: Apare un conflict la modulele native (probabil de la T
 1. Actualizează Frontend/Dockerfile
 Trebuie să schimbi imaginea de bază la o versiune mai nouă (Node 20) pentru a satisface cerințele Vite.
 
-```# Folosim o versiune de Node.js compatibilă cu noile cerințe Vite
+```
+# Folosim o versiune de Node.js compatibilă cu noile cerințe Vite
 FROM node:20-alpine
 
 WORKDIR /app
@@ -47,8 +48,10 @@ Pași pentru o curățare completă:
 
 3. Reconstruiește și pornește
 După ce ai salvat noul Dockerfile, rulează următoarea comandă pentru a forța Docker să ignore cache-ul vechi:
-`docker compose build --no-cache frontend
-docker compose up frontend`
+```
+docker compose build --no-cache frontend
+docker compose up frontend
+```
 "
 
 ## **Evaluare & Recenzie:**
@@ -110,7 +113,7 @@ Opinie personală: Nu a rezolvat problema pe care o aveam dar m-a ajutat sa imi 
 "To achieve the alignment seen in your UX art and fix the styling issues, you need to increase the width of the select element and ensure the buttons within the btn-group fill the entire vertical height of their container.
 
 Here is the updated code with the fixes:
-``
+```
 {/* Increased width from 140px to 160px so "Lowest price" is fully visible */}
     <select 
         className="form-select border-0 shadow-sm rounded-2 fw-bold" 
@@ -125,7 +128,6 @@ Here is the updated code with the fixes:
         <option>Lowest price</option>
         <option>Highest price</option>
     </select>
-
     {/* Fixed the "slit" by ensuring buttons are height: 100% and removing default padding */}
     <div 
         className="btn-group shadow-sm rounded-2 overflow-hidden ms-2" 
@@ -157,6 +159,7 @@ Here is the updated code with the fixes:
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--text-main)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
         </button>
     </div>
+```
 "
 
 ## **Evaluare & Recenzie:**
@@ -165,7 +168,7 @@ Acuratețe: ⚖️ 5/10.
 
 Opinie personală: A functionat schimbarea de la lowest/highest price dar pentru butoane a trebuit sa rezolv manual problema.
 
-# 🔹 [09.05.2026] - [debug eroare act in teste]
+# 🔹 [09.05.2026] - [Debug eroare in teste]
 
 ## **Context & Prompt:**
 "am adaugat testele pentru partea mea in CatalogPage.test.jsx. am dat npm test si am eroare la ceva "act". l-am adaugat dar primesc ReferenceError: act is not defined."
@@ -214,3 +217,65 @@ Varianta 3: Din fereastra Git Log
 Acuratețe: ✅ Corect.
 
 Opinie personală: A functionat si am invatat mai bine cum sa folosesc webstorm.
+
+# 🔹 [21.05.2026] - [Rezolvare crash pornire]
+
+## **Context & Prompt:**
+"Why am i getting this error?
+
+```
+2026-05-20T18:20:31.798+03:00 WARN ... Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 's3Config': Injection of autowired dependencies failed
+Caused by: org.springframework.util.PlaceholderResolutionException: Could not resolve placeholder 'AWS_ACCESS_KEY' in value '${AWS_ACCESS_KEY}' <-- '${aws.s3.access-key}
+``` 
+"
+
+## **Răspuns AI:**
+"Eroarea apare dintr-un motiv de configurare contextuală: în timp ce Docker Compose injecta automat variabilele de mediu din fișierul .env la pornirea containerului, rularea nativă pe Windows direct din butonul de 'Run' al IntelliJ nu știe să citească fișierul de configurare extern .env. De aceea, Spring Boot nu găsește placeholder-ul ${AWS_ACCESS_KEY} cerut în cod și își oprește execuția.
+
+Soluții pentru rularea locală directă:
+Varianta A (Cea mai rapidă): Deschide fișierul de proprietăți local din backend (application-dev.properties) și adaugă manual valorile dummy (sau reale) la final, pe care Spring le va citi automat la fiecare pornire:
+
+```
+Properties
+AWS_ACCESS_KEY=dummy_access_key_value
+AWS_SECRET_KEY=dummy_secret_key_value
+AWS_S3_BUCKET=dummy-bucket-name
+```
+
+Varianta B: Mergi în meniul de sus din IntelliJ la 'Edit Configurations...' pentru SmartHouseBuilderApplication, deschide secțiunea 'Environment variables' și adaugă cheile direct acolo sub formă de perechi Nume-Valoare fără a modifica fișierele de cod."
+
+## **Evaluare & Recenzie:**
+
+Acuratețe: ✅ 8/10.
+
+Opinie personală:  A functionat dar solutia finala a fost sa cer acele date de acces de la colegii care au lucrat cu AWS.
+
+# 🔹 [22.05.2026] - [Fix bug in Catalog]
+
+## **Context & Prompt:**
+"Why are the products flickering when I change the price slider?"
+
+## **Răspuns AI:**
+"The bad behavior combines two classic problems: Race Conditions (asynchronous race conditions) and DOM Layout Shift (collapse of the height of page elements). When you drag the slider, the interface sends HTTP requests for each pixel moved. If an older request arrives after a new one, the data is overwritten without any changes. Also, completely removing products from the DOM during loading reduces the height of the instant page to 40px, forcing the window scroll to jump up abruptly.
+Modificări în CatalogPage.jsx pentru corectare:
+
+1. Debounce de 200ms & Mounted Guard: Introducem un timer în interiorul useEffect care așteaptă încetarea mișcării mouse-ului înainte de a trimite request-ul real către server, alături de un flag de cleanup (isMounted = false) care anulează orice cerere veche rămasă pe drum:
+```
+useEffect(() => {
+    let isMounted = true;
+    setLoading(true);
+    const debounceTimer = setTimeout(() => {
+        fetch(url)
+            .then(res => res.json())
+            .then(data => { if (isMounted) { setDevices(data); setLoading(false); } });
+    }, 200);
+    return () => { isMounted = false; clearTimeout(debounceTimer); };
+}, [filters, searchTerm]);
+```
+2. Tranziție prin Opacitate: În loc să ștergem layout-ul din DOM pe durata încărcării, aplicăm un efect CSS de opacitate tranzitorie `(opacity: loading ? 0.5 : 1)` pe containerul principal de produse. Acest lucru păstrează înălțimea intactă și blochează teleportarea scroll-ului."
+
+## **Evaluare & Recenzie:**
+
+Acuratețe: ✅ Corect.
+
+Opinie personală:  A rezolvat perfect problema.
