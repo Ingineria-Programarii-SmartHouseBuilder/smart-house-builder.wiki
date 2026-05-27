@@ -232,3 +232,49 @@ Dacă structurile XML sunt foarte diferite, îți recomand să folosești Jackso
 Evaluare & Recenzie: Acuratețe: [✅ Ok].
 
 Opinie personală: AI-ul a inteles ce am cerut, mi-a dat idei si sfaturi, insa codul nu a fost 100% corect din cauza ca nu i-am dat tot codul pe care il aveam scris deja, insemnand ca a trebuit sa-l adaptez si sa il integrez in proiect.
+
+
+
+[15-05-2026]-[Ajutor pentru scheduler]
+Prompt:"Am nevoie să construiesc un Scheduler în Spring Boot care să ruleze automat în fiecare noapte la ora 02:00. Acest scheduler trebuie să ia toate URL-urile produselor (prelungitoare, becuri, camere etc.) salvate în baza de date și să apeleze un serviciu de scraping (ScraperService) pentru a le actualiza prețurile și disponibilitatea. Cum ar trebui să structurez această clasă folosind @Scheduled și cum mă asigur că nu blochează restul aplicației dacă un URL durează prea mult să răspundă?"
+
+Raspuns:Pentru a implementa acest scheduler, vom folosi adnotarea @Scheduled din Spring Boot, combinată cu o execuție asincronă pentru a preveni blocajele.
+
+Activarea Scheduling-ului: Asigură-te că ai @EnableScheduling adăugat pe clasa principală a aplicației tale Spring Boot.
+
+Configurarea Cron-ului: În clasa ta ProductUpdateScheduler, folosește @Scheduled(cron = "0 0 2 * * ?") pe metoda care declanșează actualizarea. Această expresie cron garantează rularea zilnică la ora 02:00 AM.
+
+Procesarea Asincronă și Tratarea Erorilor: Pentru a evita ca un singur produs lent sau blocat (timeout) să oprească întregul proces, recomand următoarea structură:
+
+Fă ca metoda din ScraperService care actualizează un singur produs să fie @Async și să returneze un CompletableFuture.
+
+În Scheduler, iterează prin URL-urile produselor, apelează serviciul și pune un bloc try-catch robust în jurul fiecărui apel. Astfel, dacă extragerea eșuează pentru un produs, restul își continuă execuția fără probleme.
+
+Logging: Adaugă mesaje de log (log.info pentru început/sfârșit de proces și rezultate pozitive, log.error în blocul catch) pentru a putea monitoriza performanța jobului în producție.
+
+Parere: A fost util, am inteles exact cum sa creez acel scheduler si am putut chiar sa modific dupa bunul plac!
+
+
+[17-05-2026] - [Ajutor cod de testare]
+
+Prompt:"Am scris o clasă utilitară BulbSpecificationExtractor care extrage specificații (putere, lumeni, tip dulie) dintr-un text brut folosind expresii regulate (Regex). Am reușit să obțin 87% Branch Coverage în testele JUnit5, dar SonarQube / IntelliJ îmi arată că am ratat câteva ramuri în blocul catch (Exception e) de la metoda parseIntSafe și niște condiții if unde folosesc instanceof Number. Cum pot folosi Mockito (MockedStatic) sau Java Reflection în clasa mea de test pentru a forța aceste erori, astfel încât să obțin 100% Line și Branch Coverage, fără să modific logica de producție?"
+
+Raspuns:Pentru a atinge 100% Code Coverage pe acel cod "defensive", unde validările regex fac ca excepțiile să fie practic imposibil de atins în mod natural, vom folosi MockedStatic din Mockito și Java Reflection:
+
+Forțarea ramurilor instanceof Number (Mockito):
+Problema este că utilitarul tău de parsare returnează mereu numere valide, deci if (!(value instanceof Number)) nu e niciodată true.
+
+Folosește un bloc try-with-resources pentru a moca utilitarul static: try (MockedStatic<SpecificationUtils> mockedUtils = Mockito.mockStatic(SpecificationUtils.class, Mockito.CALLS_REAL_METHODS)).
+
+Instruiește mock-ul să returneze forțat un text: mockedUtils.when(() -> SpecificationUtils.parseNumberFlexible(Mockito.anyString())).thenReturn("NOT_A_NUMBER");.
+
+Când apelezi extractorul tău în acest bloc, instanceof Number va eșua, acoperind astfel ramurile de fallback (valori implicite).
+
+Forțarea excepțiilor din catch (Java Reflection):
+Deoarece regex-ul trimite doar cifre către parseIntSafe, nu va da niciodată NumberFormatException.
+
+Folosește Reflection pentru a apela direct metoda privată, ocolind regex-ul: Method parseIntMethod = BulbSpecificationExtractor.class.getDeclaredMethod("parseIntSafe", String.class); parseIntMethod.setAccessible(true);.
+
+Apeleaz-o cu un argument invalid: parseIntMethod.invoke(null, "NOT_A_NUMBER");. Acest apel va intra direct în blocul catch, colorând acea ramură în verde pe raportul de coverage.
+
+Parere: A fost util, dar da rateuri cam des, nu m-a ajutat 100% cu codul de test 
