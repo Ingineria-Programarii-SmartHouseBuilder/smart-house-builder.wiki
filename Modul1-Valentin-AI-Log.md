@@ -618,3 +618,192 @@ Crezi că ar fi mai interesant să investim efort în integrarea unui API oficia
 * **Corecții aplicate:** Am cantarit optiunile si am ales a evit scraping-ul in urma acestor discutii.
 
 ---
+
+
+### 🔹 [26.05.2026] - [Dubiu Warning-uri]
+
+**1. Context & Prompt:**
+> "aceste warning-uri nu ma incurca nu?:
+""C:\Program Files\Java\jdk-26\bin\java.exe" -javaagent:C:\Users\Valy\AppData\Local\JetBrains\IntelliJIdea2025.3\captureAgent\debugger-agent.jar=file:///C:/Users/Valy/AppData/Local/Temp/capture17633418234944866897.props -ea -Dnet.bytebuddy.experimental=true -javaagent:C:\Users\Valy\AppData\Local\JetBrains\IntelliJIdea2025.3\testAgent\intellij.platform.coverage.agent.jar=C:\Users\Valy\AppData\Local\Temp\coverageargs -Didea.coverage.calculate.hits=true -Didea.test.cyclic.buffer.size=1048576 "-javaagent:C:\Program Files\JetBrains\IntelliJ IDEA 2025.3.2\lib\idea_rt.jar=56097" -Dkotlinx.coroutines.debug.enable.creation.stack.trace=false -Ddebugger.agent.enable.coroutines=true -Dkotlinx.coroutines.debug.enable.flows.stack.trace=true -Dkotlinx.coroutines.debug.enable.mutable.state.flows.stack.trace=true -Ddebugger.async.stack.trace.for.all.threads=true -Dfile.encoding=UTF-8 -Dsun.stdout.encoding=UTF-8 -Dsun.stderr.encoding=UTF-8 -classpath "C:\Users\Valy\.m2\repository\org\junit\platform\junit-platform-launcher\1.11.4\junit-platform-launcher-1.11.4.jar;C:\Program Files\JetBrains\IntelliJ IDEA 2025.3.2\lib\idea_rt.jar;C:\Program Files\JetBrains\IntelliJ IDEA 2025.3.2\plugins\junit\lib\junit6-rt.jar;C:\Program Files\JetBrains\IntelliJ IDEA 2025.3.2\plugins\junit\lib\junit5-rt.jar;C:\Program Files\JetBrains\IntelliJ IDEA 2025.3.2\plugins\junit\lib\junit-rt.jar;C:\Users\Valy\OneDrive\Desktop\ip_proiect\smart-house-builder\Backend\target\test-classes;C:\Users\Valy\OneDrive\Desktop\ip_proiect\smart-house-builder\Backend\target\classes;C:\Users\Valy\.m2\repository\software\amazon\awssdk\s3\2.26.12\s3-2.26.12.jar;C:\Users\Valy\.m2\repository\software\amazon\awssdk\aws-xml-protocol\2.26.12\aws-xml-protocol-2.26.12.jar;C:\Users\Valy\.m2\repository\software\amazon\awssdk\aws-query-protocol\2.26.12\aws-query-protocol-2.26.12.jar;C:\Users\Valy\.m2\repository\software\amazon\awssdk\protocol-core\2.26.12\protocol-core-2.26.12.jar;C:\Users\Valy\.m2\repository\software\amazon\awssdk\arns\2.26.12\arns-2.26.12.jar;C:\Users\Valy\.m2\repository\software\amazon\awssdk\profiles\2.26.12\profiles-2.26.12.jar;C:\Users\Valy\.m2\repository\software\amazon\awssdk\crt-core\2.26.12\crt-core-2.26.12.jar;C:\Users\Valy\.m2\repository\software\amazon\awssdk\http-auth\2.26.12\http-auth-2.26.12.jar;C:\Users\Valy\.m2\repository\software\amazon\awssdk\identity-spi\2.26.12\identity-spi-2.26.12.jar;C:\Users\Valy\.m2\repository\software\amazon\awssdk\http-auth-spi\2.26.12\http-auth-spi-2.26.12.jar;C:\Users\Valy\.m2\repository\org\reactivestreams\reactive-streams\1.0.4\reactive-streams-1.0.4.jar;C:\Users\Valy\.m2\repository\software\amazon\awssdk\http-auth-aws\2.26.12\http-auth-aws-2.26.12.jar;C:\Users\Valy\.m2\repository\software\amazon\awssdk\checksums\2.26.12\checksums-2.26.12.jar;C:\Users\Valy\.m2\repository\software\amazon\awssdk\checksums-spi\2.26.12\checksums-spi-2.26.12.jar;C:\Users\Valy\.m2\repository\software\amazon\awssdk\retries-spi\2.26.12\retries-spi-2.26.12.jar;C:\Users\Valy\.m2\repository\software\amazon\awssdk\sdk-core\2.26.12\sdk-core-2.26.12.jar;C:\Users\Valy\.m2\repository\software\amazon\awssdk\retries\2.26.12\retries-2.26.12.jar;C:\Users\Valy\.m2\repository\org\slf4j\slf4j-api\2.0.17\slf4j-api-2.0.17.jar;C:\Users\Valy\.m2\repository\software\amazon\awssdk\auth\2.26.12\auth-2.26.12.jar;C:\Users\Valy\.m2\repository\software\amazon\eventstream\eventstream\1.0.1\eventstream-1.0.1.jar;C:\Users\Valy\.m2\repository\software\amazon\awssdk\http-client-spi\2.26.12\http-client-spi-2.26.12.jar;C:\Users\Valy\.m2\repository\software\amazon\awssdk\regions\2.26.12\regions-2.26.12.jar;C:\Users\Valy\.m2\repository\software\amazon\awssdk\annotations\2.26.12\annotations-2.26.12.jar;C:\Users\Valy\.m2\repository\software\amazon\awssdk\utils\2.26.12\utils-2.26.12.jar;C:\Users\Valy\.m2\repository\software\amazon\awssdk\aws-core\2.26.12\aws-core-2.26.12.jar;C:\Users\Valy\.m2\repository\software\amazon\awssdk\metrics-spi\2.26.12\metrics-spi-2.26.12.jar;C:\Users\Valy\.m2\repository\software\amazon\awssdk\json-utils\2.26.12\json-utils-2.26.12.jar;C:\Users\Valy\.m2\repository\software\amazon\awssdk\third-party-jackson-core\2.26.12\third-party-jackson-core-2.26.12.jar;C:\Users\Valy\.m2\repository\software\amazon\awssdk\endpoints-spi\2.26.12\endpoints-spi-2.26.12.jar;C:\Users\Valy\.m2\repository\software\amazon\awssdk\apache-client\2.26.12\apache-client-2.26.12.jar;C:\Users\Valy\.m2\repository\org\apache\httpcomponents\httpclient\4.5.13\httpclient-4.5.13.jar;C:\Users\Valy\.m2\repository\org\apache\httpcomponents\httpcore\4.4.16\httpcore-4.4.16.jar;C:\Users\Valy\.m2\repository\commons-codec\commons-codec\1.17.2\commons-codec-1.17.2.jar;C:\Users\Valy\.m2\repository\software\amazon\awssdk\netty-nio-client\2.26.12\netty-nio-client-2.26.12.jar;C:\Users\Valy\.m2\repository\io\netty\netty-codec-http\4.1.119.Final\netty-codec-http-4.1.119.Final.jar;C:\Users\Valy\.m2\repository\io\netty\netty-codec-http2\4.1.119.Final\netty-codec-http2-4.1.119.Final.jar;C:\Users\Valy\.m2\repository\io\netty\netty-codec\4.1.119.Final\netty-codec-4.1.119.Final.jar;C:\Users\Valy\.m2\repository\io\netty\netty-transport\4.1.119.Final\netty-transport-4.1.119.Final.jar;C:\Users\Valy\.m2\repository\io\netty\netty-common\4.1.119.Final\netty-common-4.1.119.Final.jar;C:\Users\Valy\.m2\repository\io\netty\netty-buffer\4.1.119.Final\netty-buffer-4.1.119.Final.jar;C:\Users\Valy\.m2\repository\io\netty\netty-handler\4.1.119.Final\netty-handler-4.1.119.Final.jar;C:\Users\Valy\.m2\repository\io\netty\netty-transport-native-unix-common\4.1.119.Final\netty-transport-native-unix-common-4.1.119.Final.jar;C:\Users\Valy\.m2\repository\io\netty\netty-transport-classes-epoll\4.1.119.Final\netty-transport-classes-epoll-4.1.119.Final.jar;C:\Users\Valy\.m2\repository\io\netty\netty-resolver\4.1.119.Final\netty-resolver-4.1.119.Final.jar;C:\Users\Valy\.m2\repository\org\springframework\ai\spring-ai-starter-model-openai\1.0.0\spring-ai-starter-model-openai-1.0.0.jar;C:\Users\Valy\.m2\repository\org\springframework\boot\spring-boot-starter\3.4.5\spring-boot-starter-3.4.5.jar;C:\Users\Valy\.m2\repository\org\springframework\boot\spring-boot\3.4.5\spring-boot-3.4.5.jar;C:\Users\Valy\.m2\repository\org\springframework\boot\spring-boot-starter-logging\3.4.5\spring-boot-starter-logging-3.4.5.jar;C:\Users\Valy\.m2\repository\ch\qos\logback\logback-classic\1.5.18\logback-classic-1.5.18.jar;C:\Users\Valy\.m2\repository\ch\qos\logback\logback-core\1.5.18\logback-core-1.5.18.jar;C:\Users\Valy\.m2\repository\org\apache\logging\log4j\log4j-to-slf4j\2.24.3\log4j-to-slf4j-2.24.3.jar;C:\Users\Valy\.m2\repository\org\apache\logging\log4j\log4j-api\2.24.3\log4j-api-2.24.3.jar;C:\Users\Valy\.m2\repository\org\slf4j\jul-to-slf4j\2.0.17\jul-to-slf4j-2.0.17.jar;C:\Users\Valy\.m2\repository\jakarta\annotation\jakarta.annotation-api\2.1.1\jakarta.annotation-api-2.1.1.jar;C:\Users\Valy\.m2\repository\org\yaml\snakeyaml\2.3\snakeyaml-2.3.jar;C:\Users\Valy\.m2\repository\org\springframework\ai\spring-ai-autoconfigure-model-openai\1.0.0\spring-ai-autoconfigure-model-openai-1.0.0.jar;C:\Users\Valy\.m2\repository\org\springframework\ai\spring-ai-autoconfigure-model-tool\1.0.0\spring-ai-autoconfigure-model-tool-1.0.0.jar;C:\Users\Valy\.m2\repository\org\springframework\ai\spring-ai-autoconfigure-retry\1.0.0\spring-ai-autoconfigure-retry-1.0.0.jar;C:\Users\Valy\.m2\repository\org\springframework\ai\spring-ai-autoconfigure-model-chat-observation\1.0.0\spring-ai-autoconfigure-model-chat-observation-1.0.0.jar;C:\Users\Valy\.m2\repository\org\springframework\ai\spring-ai-autoconfigure-model-embedding-observation\1.0.0\spring-ai-autoconfigure-model-embedding-observation-1.0.0.jar;C:\Users\Valy\.m2\repository\org\springframework\ai\spring-ai-autoconfigure-model-image-observation\1.0.0\spring-ai-autoconfigure-model-image-observation-1.0.0.jar;C:\Users\Valy\.m2\repository\org\springframework\ai\spring-ai-openai\1.0.0\spring-ai-openai-1.0.0.jar;C:\Users\Valy\.m2\repository\org\springframework\ai\spring-ai-model\1.0.0\spring-ai-model-1.0.0.jar;C:\Users\Valy\.m2\repository\org\springframework\ai\spring-ai-commons\1.0.0\spring-ai-commons-1.0.0.jar;C:\Users\Valy\.m2\repository\io\micrometer\micrometer-core\1.14.6\micrometer-core-1.14.6.jar;C:\Users\Valy\.m2\repository\org\hdrhistogram\HdrHistogram\2.2.2\HdrHistogram-2.2.2.jar;C:\Users\Valy\.m2\repository\org\latencyutils\LatencyUtils\2.0.3\LatencyUtils-2.0.3.jar;C:\Users\Valy\.m2\repository\io\micrometer\context-propagation\1.1.3\context-propagation-1.1.3.jar;C:\Users\Valy\.m2\repository\org\springframework\ai\spring-ai-template-st\1.0.0\spring-ai-template-st-1.0.0.jar;C:\Users\Valy\.m2\repository\org\antlr\ST4\4.3.4\ST4-4.3.4.jar;C:\Users\Valy\.m2\repository\org\antlr\antlr-runtime\3.5.3\antlr-runtime-3.5.3.jar;C:\Users\Valy\.m2\repository\org\springframework\spring-messaging\6.2.6\spring-messaging-6.2.6.jar;C:\Users\Valy\.m2\repository\io\projectreactor\reactor-core\3.7.5\reactor-core-3.7.5.jar;C:\Users\Valy\.m2\repository\com\github\victools\jsonschema-module-swagger-2\4.37.0\jsonschema-module-swagger-2-4.37.0.jar;C:\Users\Valy\.m2\repository\io\swagger\core\v3\swagger-annotations\2.2.25\swagger-annotations-2.2.25.jar;C:\Users\Valy\.m2\repository\org\springframework\ai\spring-ai-retry\1.0.0\spring-ai-retry-1.0.0.jar;C:\Users\Valy\.m2\repository\org\springframework\retry\spring-retry\2.0.11\spring-retry-2.0.11.jar;C:\Users\Valy\.m2\repository\org\springframework\spring-webflux\6.2.6\spring-webflux-6.2.6.jar;C:\Users\Valy\.m2\repository\com\github\victools\jsonschema-generator\4.37.0\jsonschema-generator-4.37.0.jar;C:\Users\Valy\.m2\repository\com\github\victools\jsonschema-module-jackson\4.37.0\jsonschema-module-jackson-4.37.0.jar;C:\Users\Valy\.m2\repository\org\springframework\ai\spring-ai-autoconfigure-model-chat-client\1.0.0\spring-ai-autoconfigure-model-chat-client-1.0.0.jar;C:\Users\Valy\.m2\repository\org\springframework\ai\spring-ai-client-chat\1.0.0\spring-ai-client-chat-1.0.0.jar;C:\Users\Valy\.m2\repository\com\fasterxml\jackson\module\jackson-module-jsonSchema\2.18.3\jackson-module-jsonSchema-2.18.3.jar;C:\Users\Valy\.m2\repository\javax\validation\validation-api\1.1.0.Final\validation-api-1.1.0.Final.jar;C:\Users\Valy\.m2\repository\com\knuddels\jtokkit\1.1.0\jtokkit-1.1.0.jar;C:\Users\Valy\.m2\repository\org\springframework\ai\spring-ai-autoconfigure-model-chat-memory\1.0.0\spring-ai-autoconfigure-model-chat-memory-1.0.0.jar;C:\Users\Valy\.m2\repository\org\springframework\boot\spring-boot-starter-data-jpa\3.4.5\spring-boot-starter-data-jpa-3.4.5.jar;C:\Users\Valy\.m2\repository\org\springframework\boot\spring-boot-starter-jdbc\3.4.5\spring-boot-starter-jdbc-3.4.5.jar;C:\Users\Valy\.m2\repository\com\zaxxer\HikariCP\5.1.0\HikariCP-5.1.0.jar;C:\Users\Valy\.m2\repository\org\springframework\spring-jdbc\6.2.6\spring-jdbc-6.2.6.jar;C:\Users\Valy\.m2\repository\org\hibernate\orm\hibernate-core\6.6.13.Final\hibernate-core-6.6.13.Final.jar;C:\Users\Valy\.m2\repository\jakarta\persistence\jakarta.persistence-api\3.1.0\jakarta.persistence-api-3.1.0.jar;C:\Users\Valy\.m2\repository\jakarta\transaction\jakarta.transaction-api\2.0.1\jakarta.transaction-api-2.0.1.jar;C:\Users\Valy\.m2\repository\org\jboss\logging\jboss-logging\3.6.1.Final\jboss-logging-3.6.1.Final.jar;C:\Users\Valy\.m2\repository\org\hibernate\common\hibernate-commons-annotations\7.0.3.Final\hibernate-commons-annotations-7.0.3.Final.jar;C:\Users\Valy\.m2\repository\io\smallrye\jandex\3.2.0\jandex-3.2.0.jar;C:\Users\Valy\.m2\repository\com\fasterxml\classmate\1.7.0\classmate-1.7.0.jar;C:\Users\Valy\.m2\repository\net\bytebuddy\byte-buddy\1.15.11\byte-buddy-1.15.11.jar;C:\Users\Valy\.m2\repository\org\glassfish\jaxb\jaxb-runtime\4.0.5\jaxb-runtime-4.0.5.jar;C:\Users\Valy\.m2\repository\org\glassfish\jaxb\jaxb-core\4.0.5\jaxb-core-4.0.5.jar;C:\Users\Valy\.m2\repository\org\glassfish\jaxb\txw2\4.0.5\txw2-4.0.5.jar;C:\Users\Valy\.m2\repository\com\sun\istack\istack-commons-runtime\4.1.2\istack-commons-runtime-4.1.2.jar;C:\Users\Valy\.m2\repository\jakarta\inject\jakarta.inject-api\2.0.1\jakarta.inject-api-2.0.1.jar;C:\Users\Valy\.m2\repository\org\antlr\antlr4-runtime\4.13.0\antlr4-runtime-4.13.0.jar;C:\Users\Valy\.m2\repository\org\springframework\data\spring-data-jpa\3.4.5\spring-data-jpa-3.4.5.jar;C:\Users\Valy\.m2\repository\org\springframework\data\spring-data-commons\3.4.5\spring-data-commons-3.4.5.jar;C:\Users\Valy\.m2\repository\org\springframework\spring-orm\6.2.6\spring-orm-6.2.6.jar;C:\Users\Valy\.m2\repository\org\springframework\spring-context\6.2.6\spring-context-6.2.6.jar;C:\Users\Valy\.m2\repository\org\springframework\spring-tx\6.2.6\spring-tx-6.2.6.jar;C:\Users\Valy\.m2\repository\org\springframework\spring-beans\6.2.6\spring-beans-6.2.6.jar;C:\Users\Valy\.m2\repository\org\springframework\spring-aspects\6.2.6\spring-aspects-6.2.6.jar;C:\Users\Valy\.m2\repository\org\aspectj\aspectjweaver\1.9.24\aspectjweaver-1.9.24.jar;C:\Users\Valy\.m2\repository\org\postgresql\postgresql\42.7.5\postgresql-42.7.5.jar;C:\Users\Valy\.m2\repository\org\checkerframework\checker-qual\3.48.3\checker-qual-3.48.3.jar;C:\Users\Valy\.m2\repository\org\springframework\boot\spring-boot-starter-web\3.4.5\spring-boot-starter-web-3.4.5.jar;C:\Users\Valy\.m2\repository\org\springframework\boot\spring-boot-starter-json\3.4.5\spring-boot-starter-json-3.4.5.jar;C:\Users\Valy\.m2\repository\com\fasterxml\jackson\datatype\jackson-datatype-jdk8\2.18.3\jackson-datatype-jdk8-2.18.3.jar;C:\Users\Valy\.m2\repository\com\fasterxml\jackson\module\jackson-module-parameter-names\2.18.3\jackson-module-parameter-names-2.18.3.jar;C:\Users\Valy\.m2\repository\org\springframework\boot\spring-boot-starter-tomcat\3.4.5\spring-boot-starter-tomcat-3.4.5.jar;C:\Users\Valy\.m2\repository\org\apache\tomcat\embed\tomcat-embed-core\10.1.40\tomcat-embed-core-10.1.40.jar;C:\Users\Valy\.m2\repository\org\apache\tomcat\embed\tomcat-embed-websocket\10.1.40\tomcat-embed-websocket-10.1.40.jar;C:\Users\Valy\.m2\repository\org\springframework\spring-web\6.2.6\spring-web-6.2.6.jar;C:\Users\Valy\.m2\repository\io\micrometer\micrometer-observation\1.14.6\micrometer-observation-1.14.6.jar;C:\Users\Valy\.m2\repository\io\micrometer\micrometer-commons\1.14.6\micrometer-commons-1.14.6.jar;C:\Users\Valy\.m2\repository\org\springframework\spring-webmvc\6.2.6\spring-webmvc-6.2.6.jar;C:\Users\Valy\.m2\repository\org\springframework\spring-expression\6.2.6\spring-expression-6.2.6.jar;C:\Users\Valy\.m2\repository\org\springframework\boot\spring-boot-starter-validation\3.4.5\spring-boot-starter-validation-3.4.5.jar;C:\Users\Valy\.m2\repository\org\apache\tomcat\embed\tomcat-embed-el\10.1.40\tomcat-embed-el-10.1.40.jar;C:\Users\Valy\.m2\repository\org\hibernate\validator\hibernate-validator\8.0.2.Final\hibernate-validator-8.0.2.Final.jar;C:\Users\Valy\.m2\repository\jakarta\validation\jakarta.validation-api\3.0.2\jakarta.validation-api-3.0.2.jar;C:\Users\Valy\.m2\repository\org\springframework\boot\spring-boot-starter-security\3.4.5\spring-boot-starter-security-3.4.5.jar;C:\Users\Valy\.m2\repository\org\springframework\spring-aop\6.2.6\spring-aop-6.2.6.jar;C:\Users\Valy\.m2\repository\org\springframework\security\spring-security-config\6.4.5\spring-security-config-6.4.5.jar;C:\Users\Valy\.m2\repository\org\springframework\security\spring-security-web\6.4.5\spring-security-web-6.4.5.jar;C:\Users\Valy\.m2\repository\org\springframework\boot\spring-boot-starter-oauth2-client\3.4.5\spring-boot-starter-oauth2-client-3.4.5.jar;C:\Users\Valy\.m2\repository\org\springframework\security\spring-security-core\6.4.5\spring-security-core-6.4.5.jar;C:\Users\Valy\.m2\repository\org\springframework\security\spring-security-crypto\6.4.5\spring-security-crypto-6.4.5.jar;C:\Users\Valy\.m2\repository\org\springframework\security\spring-security-oauth2-client\6.4.5\spring-security-oauth2-client-6.4.5.jar;C:\Users\Valy\.m2\repository\org\springframework\security\spring-security-oauth2-core\6.4.5\spring-security-oauth2-core-6.4.5.jar;C:\Users\Valy\.m2\repository\com\nimbusds\oauth2-oidc-sdk\9.43.6\oauth2-oidc-sdk-9.43.6.jar;C:\Users\Valy\.m2\repository\com\github\stephenc\jcip\jcip-annotations\1.0-1\jcip-annotations-1.0-1.jar;C:\Users\Valy\.m2\repository\com\nimbusds\content-type\2.2\content-type-2.2.jar;C:\Users\Valy\.m2\repository\com\nimbusds\lang-tag\1.7\lang-tag-1.7.jar;C:\Users\Valy\.m2\repository\org\springframework\security\spring-security-oauth2-jose\6.4.5\spring-security-oauth2-jose-6.4.5.jar;C:\Users\Valy\.m2\repository\com\nimbusds\nimbus-jose-jwt\9.37.3\nimbus-jose-jwt-9.37.3.jar;C:\Users\Valy\.m2\repository\io\jsonwebtoken\jjwt-api\0.12.6\jjwt-api-0.12.6.jar;C:\Users\Valy\.m2\repository\io\jsonwebtoken\jjwt-impl\0.12.6\jjwt-impl-0.12.6.jar;C:\Users\Valy\.m2\repository\io\jsonwebtoken\jjwt-jackson\0.12.6\jjwt-jackson-0.12.6.jar;C:\Users\Valy\.m2\repository\com\fasterxml\jackson\core\jackson-databind\2.18.3\jackson-databind-2.18.3.jar;C:\Users\Valy\.m2\repository\com\fasterxml\jackson\core\jackson-annotations\2.18.3\jackson-annotations-2.18.3.jar;C:\Users\Valy\.m2\repository\com\fasterxml\jackson\core\jackson-core\2.18.3\jackson-core-2.18.3.jar;C:\Users\Valy\.m2\repository\com\fasterxml\jackson\datatype\jackson-datatype-jsr310\2.18.3\jackson-datatype-jsr310-2.18.3.jar;C:\Users\Valy\.m2\repository\com\bucket4j\bucket4j-core\8.10.1\bucket4j-core-8.10.1.jar;C:\Users\Valy\.m2\repository\org\springframework\boot\spring-boot-starter-mail\3.4.5\spring-boot-starter-mail-3.4.5.jar;C:\Users\Valy\.m2\repository\org\springframework\spring-context-support\6.2.6\spring-context-support-6.2.6.jar;C:\Users\Valy\.m2\repository\org\eclipse\angus\jakarta.mail\2.0.3\jakarta.mail-2.0.3.jar;C:\Users\Valy\.m2\repository\jakarta\activation\jakarta.activation-api\2.1.3\jakarta.activation-api-2.1.3.jar;C:\Users\Valy\.m2\repository\org\eclipse\angus\angus-activation\2.0.2\angus-activation-2.0.2.jar;C:\Users\Valy\.m2\repository\dev\samstevens\totp\totp-spring-boot-starter\1.7.1\totp-spring-boot-starter-1.7.1.jar;C:\Users\Valy\.m2\repository\dev\samstevens\totp\totp\1.7.1\totp-1.7.1.jar;C:\Users\Valy\.m2\repository\com\google\zxing\core\3.4.0\core-3.4.0.jar;C:\Users\Valy\.m2\repository\com\google\zxing\javase\3.4.0\javase-3.4.0.jar;C:\Users\Valy\.m2\repository\com\beust\jcommander\1.72\jcommander-1.72.jar;C:\Users\Valy\.m2\repository\com\github\jai-imageio\jai-imageio-core\1.4.0\jai-imageio-core-1.4.0.jar;C:\Users\Valy\.m2\repository\org\springframework\boot\spring-boot-autoconfigure\3.4.5\spring-boot-autoconfigure-3.4.5.jar;C:\Users\Valy\.m2\repository\org\projectlombok\lombok\1.18.38\lombok-1.18.38.jar;C:\Users\Valy\.m2\repository\org\springframework\boot\spring-boot-starter-test\3.4.5\spring-boot-starter-test-3.4.5.jar;C:\Users\Valy\.m2\repository\org\springframework\boot\spring-boot-test\3.4.5\spring-boot-test-3.4.5.jar;C:\Users\Valy\.m2\repository\org\springframework\boot\spring-boot-test-autoconfigure\3.4.5\spring-boot-test-autoconfigure-3.4.5.jar;C:\Users\Valy\.m2\repository\com\jayway\jsonpath\json-path\2.9.0\json-path-2.9.0.jar;C:\Users\Valy\.m2\repository\jakarta\xml\bind\jakarta.xml.bind-api\4.0.2\jakarta.xml.bind-api-4.0.2.jar;C:\Users\Valy\.m2\repository\net\minidev\json-smart\2.5.2\json-smart-2.5.2.jar;C:\Users\Valy\.m2\repository\net\minidev\accessors-smart\2.5.2\accessors-smart-2.5.2.jar;C:\Users\Valy\.m2\repository\org\ow2\asm\asm\9.7.1\asm-9.7.1.jar;C:\Users\Valy\.m2\repository\org\assertj\assertj-core\3.26.3\assertj-core-3.26.3.jar;C:\Users\Valy\.m2\repository\org\awaitility\awaitility\4.2.2\awaitility-4.2.2.jar;C:\Users\Valy\.m2\repository\org\hamcrest\hamcrest\2.2\hamcrest-2.2.jar;C:\Users\Valy\.m2\repository\org\junit\jupiter\junit-jupiter\5.11.4\junit-jupiter-5.11.4.jar;C:\Users\Valy\.m2\repository\org\junit\jupiter\junit-jupiter-api\5.11.4\junit-jupiter-api-5.11.4.jar;C:\Users\Valy\.m2\repository\org\opentest4j\opentest4j\1.3.0\opentest4j-1.3.0.jar;C:\Users\Valy\.m2\repository\org\junit\platform\junit-platform-commons\1.11.4\junit-platform-commons-1.11.4.jar;C:\Users\Valy\.m2\repository\org\apiguardian\apiguardian-api\1.1.2\apiguardian-api-1.1.2.jar;C:\Users\Valy\.m2\repository\org\junit\jupiter\junit-jupiter-params\5.11.4\junit-jupiter-params-5.11.4.jar;C:\Users\Valy\.m2\repository\org\junit\jupiter\junit-jupiter-engine\5.11.4\junit-jupiter-engine-5.11.4.jar;C:\Users\Valy\.m2\repository\org\junit\platform\junit-platform-engine\1.11.4\junit-platform-engine-1.11.4.jar;C:\Users\Valy\.m2\repository\org\mockito\mockito-core\5.14.2\mockito-core-5.14.2.jar;C:\Users\Valy\.m2\repository\net\bytebuddy\byte-buddy-agent\1.15.11\byte-buddy-agent-1.15.11.jar;C:\Users\Valy\.m2\repository\org\objenesis\objenesis\3.3\objenesis-3.3.jar;C:\Users\Valy\.m2\repository\org\mockito\mockito-junit-jupiter\5.14.2\mockito-junit-jupiter-5.14.2.jar;C:\Users\Valy\.m2\repository\org\skyscreamer\jsonassert\1.5.3\jsonassert-1.5.3.jar;C:\Users\Valy\.m2\repository\com\vaadin\external\google\android-json\0.0.20131108.vaadin1\android-json-0.0.20131108.vaadin1.jar;C:\Users\Valy\.m2\repository\org\springframework\spring-core\6.2.6\spring-core-6.2.6.jar;C:\Users\Valy\.m2\repository\org\springframework\spring-jcl\6.2.6\spring-jcl-6.2.6.jar;C:\Users\Valy\.m2\repository\org\springframework\spring-test\6.2.6\spring-test-6.2.6.jar;C:\Users\Valy\.m2\repository\org\xmlunit\xmlunit-core\2.10.0\xmlunit-core-2.10.0.jar;C:\Users\Valy\.m2\repository\com\h2database\h2\2.3.232\h2-2.3.232.jar;C:\Users\Valy\.m2\repository\org\springframework\security\spring-security-test\6.4.5\spring-security-test-6.4.5.jar;C:\Users\Valy\.m2\repository\org\springdoc\springdoc-openapi-starter-webmvc-ui\2.5.0\springdoc-openapi-starter-webmvc-ui-2.5.0.jar;C:\Users\Valy\.m2\repository\org\springdoc\springdoc-openapi-starter-webmvc-api\2.5.0\springdoc-openapi-starter-webmvc-api-2.5.0.jar;C:\Users\Valy\.m2\repository\org\springdoc\springdoc-openapi-starter-common\2.5.0\springdoc-openapi-starter-common-2.5.0.jar;C:\Users\Valy\.m2\repository\io\swagger\core\v3\swagger-core-jakarta\2.2.21\swagger-core-jakarta-2.2.21.jar;C:\Users\Valy\.m2\repository\org\apache\commons\commons-lang3\3.17.0\commons-lang3-3.17.0.jar;C:\Users\Valy\.m2\repository\io\swagger\core\v3\swagger-annotations-jakarta\2.2.21\swagger-annotations-jakarta-2.2.21.jar;C:\Users\Valy\.m2\repository\io\swagger\core\v3\swagger-models-jakarta\2.2.21\swagger-models-jakarta-2.2.21.jar;C:\Users\Valy\.m2\repository\com\fasterxml\jackson\dataformat\jackson-dataformat-yaml\2.18.3\jackson-dataformat-yaml-2.18.3.jar;C:\Users\Valy\.m2\repository\org\webjars\swagger-ui\5.13.0\swagger-ui-5.13.0.jar;C:\Users\Valy\.m2\repository\com\fasterxml\jackson\dataformat\jackson-dataformat-xml\2.18.3\jackson-dataformat-xml-2.18.3.jar;C:\Users\Valy\.m2\repository\org\codehaus\woodstox\stax2-api\4.2.2\stax2-api-4.2.2.jar;C:\Users\Valy\.m2\repository\com\fasterxml\woodstox\woodstox-core\7.0.0\woodstox-core-7.0.0.jar" com.intellij.rt.junit.JUnitStarter -ideVersion5 -junit5 gr.A4.SmartHouseBuilder.service.WishlistServiceTest,getUserWishlist_usesResolvedUserId
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build what is described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (C:\Users\Valy\.m2\repository\net\bytebuddy\byte-buddy-agent\1.15.11\byte-buddy-agent-1.15.11.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by net.bytebuddy.dynamic.loading.ClassInjector$UsingUnsafe$Dispatcher$CreationAction (file:/C:/Users/Valy/.m2/repository/net/bytebuddy/byte-buddy/1.15.11/byte-buddy-1.15.11.jar)
+WARNING: Please consider reporting this to the maintainers of class net.bytebuddy.dynamic.loading.ClassInjector$UsingUnsafe$Dispatcher$CreationAction
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release""
+
+**2. Răspuns AI:**
+"Salut, Valy! Stai liniștit, nu te încurcă absolut deloc. Sunt doar niște mesaje informative (warnings), nu erori, și testele tale funcționează perfect.
+
+Ca să înțelegi de ce apar: tu folosești o versiune modernă de Java (probabil Java 21 sau mai nouă), iar biblioteca Mockito (cea pe care o folosim ca să "păcălim" baza de date în teste) se folosește de niște funcții interne ale Java pentru a crea acele mock-uri. Java doar te anunță prietenește că Mockito face niște "magii" în fundal (dynamic agent loading) și că regulile de securitate ale limbajului se vor schimba în versiunile viitoare.
+
+Pe scurt: Poți să le ignori complet. Codul tău este corect, iar testele sunt valide. Continuă treaba cu încredere! Dacă la un moment dat te deranjează vizual în consolă, le putem ascunde adăugând un mic parametru în fișierul pom.xml, dar tehnic vorbind, nu afectează cu nimic proiectul."
+
+
+
+**3. Evaluare & Recenzie:**
+* **Acuratețe:** ✅ Ok 
+* **Opinie personală:** Raspunsul a fost util, mi-a raspuns foarte punctual pe problema
+* **Corecții aplicate:** Am verificat cu propriul rationament raspunsul dat de AI, apoi am urmat pasii sugerati, cu atentie.
+---
+
+
+### 🔹 [26.05.2026] - [Dubiu Warning-uri]
+
+**1. Context & Prompt:**
+> "Error:  Failures: 
+Error:    WishlistServiceTest.getUserWishlist_usesResolvedUserId:119 
+Expecting actual:
+  null
+and:
+  Page 1 of 1 containing gr.A4.SmartHouseBuilder.entity.Wishlist instances
+to refer to the same object
+[INFO] 
+Error:  Tests run: 623, Failures: 1, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  42.380 s
+[INFO] Finished at: 2026-05-27T13:38:02Z
+[INFO] ------------------------------------------------------------------------
+Error:  Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.3:test (default-test) on project SmartHouseBuilder: There are test failures.
+Error:  
+Error:  See /home/runner/work/smart-house-builder/smart-house-builder/Backend/target/surefire-reports for the individual test results.
+Error:  See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+Error:  -> [Help 1]
+Error:  
+Error:  To see the full stack trace of the errors, re-run Maven with the -e switch.
+Error:  Re-run Maven using the -X switch to enable full debug logging.
+Error:  
+Error:  For more information about the errors and possible solutions, please read the following articles:
+Error:  [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
+Error: Process completed with exit code 1.
+e din acel fisier problema?"
+
+**2. Răspuns AI:**
+"Salut, Valy!
+
+Nu, problema nu este în WishlistService.java (codul de acolo arată excelent și logica este corectă). Eroarea provine din fișierul de test: WishlistServiceTest.java (mai exact de la linia 119).
+
+Mesajul de eroare ne spune tot ce trebuie să știm:
+Expecting actual: null and: Page 1 of 1... to refer to the same object
+
+Ce s-a întâmplat de fapt:
+În testul tău, tu te aștepți ca metoda să returneze o pagină cu rezultate (acel Page 1 of 1). Însă metoda a returnat null.
+Când folosești Mockito pentru teste, dacă argumentele pe care le pui în when(repository.metoda(arg1, arg2)).thenReturn(...) nu se potrivesc perfect cu argumentele care sunt trimise în realitate de clasa de service (ex: ID-ul utilizatorului diferă, sau obiectul pageable nu e același), Mockito nu recunoaște apelul și returnează valoarea lui default: adică null.
+
+Cum rezolvăm:
+Trimite-mi aici conținutul fișierului WishlistServiceTest.java (sau măcar testul getUserWishlist_usesResolvedUserId), ca să putem potrivi argumentele din when(...) cu cele reale, folosind probabil any(Pageable.class) sau anyLong(). O rezolvăm imediat!"
+
+
+
+**3. Evaluare & Recenzie:**
+* **Acuratețe:** ✅ Ok 
+* **Opinie personală:** Raspunsul a fost util, mi-a raspuns foarte punctual pe problema
+* **Corecții aplicate:** Am verificat cu propriul rationament raspunsul dat de AI, apoi am urmat pasii sugerati, cu atentie.
+---
+
+
+### 🔹 [25.05.2026] - [Dubiu git pull]
+
+**1. Context & Prompt:**
+> "ce pot face daca nu se intampla nimic dupa git pull origin Sprint_4?"
+
+**2. Răspuns AI:**
+"Salut, Valy! Când spui că „nu se întâmplă nimic”, în general situația se încadrează într-unul dintre următoarele scenarii. Hai să le luăm pe rând ca să deblocăm situația:
+
+Cazul 1: Terminalul îți afișează mesajul „Already up to date.”
+Asta înseamnă că Git a comunicat cu serverul, dar nu a găsit nimic nou de descărcat pe branch-ul Sprint_4.
+
+Cauza: Este foarte probabil ca operațiunea de git push a colegului tău să fi eșuat (fără ca el să observe eroarea) sau poate a trimis codul pe un alt branch scris ușor diferit.
+
+Soluția: Verifică împreună cu el dacă a rulat cu succes git push și dacă era pe branch-ul corect atunci când a făcut-o.
+
+Cazul 2: Terminalul s-a blocat complet și nu mai poți scrie alte comenzi
+Dacă terminalul pare „înghețat”, se întâmplă de obicei din două motive:
+
+Situația A (Editorul Vim a preluat controlul): Git a descărcat codul și vrea să creeze acel "Merge commit" automat, așa că a deschis un editor de text în terminal ca să confirmi mesajul. Dacă vezi un ecran cu mult text și niște tilde (~) pe marginea din stânga, ești în Vim.
+Cum ieși: Apasă tasta Esc, tastează :wq și apasă tasta Enter. Asta va salva mesajul și va finaliza unirea.
+
+Situația B (Problemă de conexiune): Git încearcă să se conecteze la GitHub, dar conexiunea „atârnă” (poate de la o problemă de rețea sau așteaptă o autentificare care nu apare pe ecran).
+Cum ieși: Apasă Ctrl + C pentru a forța oprirea comenzii.
+
+Cazul 3: Comanda a rulat, dar nu ai observat nicio schimbare vizibilă
+Poate codul a fost adus, dar modificările nu sunt evidente (ex: au fost modificate fișiere pe care nu le aveai deschise).
+
+Soluția: Scrie în terminal comanda git log --oneline -n 5. Aceasta îți va arăta ultimele 5 salvări (commit-uri) din proiect. Dacă vezi acolo textul commit-ului pe care l-a pus colegul tău, înseamnă că operațiunea de Pull a funcționat perfect!
+
+Sfatul meu: Dacă terminalul face figuri, apasă Ctrl + T direct în IntelliJ (sau mergi sus la Git -> Update Project). Interfața grafică este mult mai comunicativă și îți va afișa exact dacă nu sunt noutăți, dacă e o eroare de rețea sau dacă s-a făcut merge-ul cu succes."
+
+
+
+**3. Evaluare & Recenzie:**
+* **Acuratețe:** ✅ Ok 
+* **Opinie personală:** In realitate, trebuia doar sa astept ceva mai mult pt ca era mult cod de tras de pe branch...
+* **Corecții aplicate:** 
+---
+
+
+### 🔹 [25.05.2026] - [Modificare Locatie Deploy pe Front]
+
+**1. Context & Prompt:**
+> "vreau sa hostez frontendul in vercel.
+
+backendul este hostat in europa, stockholm, dar frontendul se hosteaza nereu in Washington DC, unde e default.
+
+cand schimb locatia tot in Washington porneste. de ce?"
+
+**2. Răspuns AI:**
+"Faptul că Vercel rămâne pe Washington D.C. (iad1) chiar și după ce schimbi locația din setări este o situație foarte comună. Acest lucru se întâmplă, de obicei, din câteva motive tehnice specifice legate de modul în care Vercel aplică setările de infrastructură.
+
+Iată de ce se întâmplă acest lucru și cum poți rezolva problema pentru a-ți apropia frontend-ul de backend-ul din Stockholm:
+
+1. Nu ai făcut un redeploy (Cea mai frecventă cauză)
+Când schimbi regiunea din dashboard-ul Vercel (Settings -> Functions -> Function Region), acea setare nu se aplică retroactiv deployment-ului curent. Se va aplica doar pentru codul urcat după salvarea setării.
+
+Soluția: După ce selectezi regiunea dorită (ex: arn1 - Stockholm sau fra1 - Frankfurt), trebuie să mergi la tab-ul Deployments, să dai click pe cele trei puncte din dreptul ultimului deployment și să alegi Redeploy. Alternativ, poți face un nou git push din terminal.
+
+2. Ai setări hardcodate în cod (Suprascriere)
+Setările din interfața Vercel au prioritate mai mică decât configurațiile scrise direct în codul proiectului tău. Dacă regiunea este setată la nivel de cod, interfața grafică va fi ignorată.
+
+Soluția A (vercel.json): Verifică dacă ai un fișier vercel.json în rădăcina proiectului. Dacă ai un bloc care definește regiunea acolo, trebuie să îl modifici sau să îl ștergi.
+
+JSON
+{
+  "regions": ["arn1"]
+}
+Soluția B (Next.js): Dacă folosești Next.js, poți seta regiunea per rută/pagină. Verifică să nu ai exporturi de genul acesta în fișierele tale (de exemplu, în layout.tsx sau fișiere API):
+
+JavaScript
+export const preferredRegion = 'iad1'; // Trebuie schimbat în 'arn1' sau eliminat
+3. Confuzia dintre fișiere Statice și Serverless Functions
+Este important să înțelegi ce se mută de fapt când schimbi regiunea:
+
+Fișierele Statice (HTML, CSS, imagini, JS simplu): Acestea sunt găzduite global, pe Vercel Edge Network. Nu au o singură locație. Indiferent ce setezi tu, un user din Suedia va primi fișierele statice de la serverul Vercel din Suedia, iar unul din SUA de la serverul din SUA.
+
+Serverless Functions (API Routes, SSR - Server-Side Rendering): Acestea sunt cele care stau într-o singură regiune (default în Washington D.C.). Setarea din Vercel se aplică doar funcțiilor care rulează cod pe server.
+
+Pașii corecți pentru a muta execuția în Europa:
+Mergi în Vercel la proiectul tău -> Settings -> Functions.
+
+La secțiunea Function Region, selectează regiunea cea mai apropiată de backend-ul tău. Vercel are un nod chiar în Stockholm (arn1 - Stockholm, Sweden), sau poți folosi Frankfurt (fra1).
+
+Salvează modificarea.
+
+Declanșează un nou Deployment (este absolut obligatoriu).
+
+Verifică logurile noului deployment. La secțiunea "Functions" ar trebui să vezi acum că acestea sunt inițializate în regiunea europeană aleasă."
+
+
+
+**3. Evaluare & Recenzie:**
+* **Acuratețe:** ✅ Ok 
+* **Opinie personală:** Problema era de a altceva, nu de la locatia deploy-ului
+* **Corecții aplicate:** Am continuat sa investigam de unde poate veni problema latentei din back pe deploy. 
+---
+
