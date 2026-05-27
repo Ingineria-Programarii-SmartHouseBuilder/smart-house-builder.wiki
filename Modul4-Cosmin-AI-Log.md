@@ -1075,5 +1075,104 @@ export default Sidebar;
 }
 `
 
+### Sprintul 4
 
+## Model 
+Codex
 
+## Prompt
+La acest proiect in setup wizard pemprima pagina eu vreau sa imi apara camerele pe care le are o persoana  si cele publicate si cele care sunt drafturi  te rog (ti-am trimis poza cu ele ) . Momentan  el ia doar informatiile din drafts si nici nu ia poza camerei care este tot salvata , ma refer la cea din published , se vede in poza oe care ti-am trimis-o ca la cele de la published apare designul camerei
+
+## Asteptari 
+Atunci cand dau pe setup wizard la prima chestie care apare sa imi afiseze setupurile pe care le are acea persoana pentru a putea primi recomandari la acea camera 
+
+## Raspuns
+
+Înlocuiește tot useEffect-ul respectiv cu acesta:
+
+useEffect(() => {
+    if (s.step !== 1) return;
+
+    const normalizeSetupsResponse = async (response) => {
+        if (!response?.ok) return [];
+        const data = await response.json();
+        return data.content ? data.content : (Array.isArray(data) ? data : []);
+    };
+
+    const fetchSetups = async () => {
+        setLoadingLayouts(true);
+        try {
+            const [draftsRes, publishedRes] = await Promise.all([
+                authFetch('/api/v1/setups/user/drafts?page=0&size=20'),
+                authFetch('/api/v1/setups/user/published?page=0&size=20'),
+            ]);
+
+            const [drafts, published] = await Promise.all([
+                normalizeSetupsResponse(draftsRes),
+                normalizeSetupsResponse(publishedRes),
+            ]);
+
+            setSavedLayouts([
+                ...drafts.map((setup) => ({
+                    ...setup,
+                    status: setup.status || 'DRAFT',
+                })),
+                ...published.map((setup) => ({
+                    ...setup,
+                    status: setup.status || 'PUBLISHED',
+                })),
+            ]);
+        } catch (error) {
+            console.error('Eroare la încărcarea Setups în wizard:', error);
+        } finally {
+            setLoadingLayouts(false);
+        }
+    };
+
+    fetchSetups();
+}, [s.step]);
+Apoi, în același fișier, în zona cu savedLayouts.map((setup) => {, caută blocul acesta:
+
+<div style={{ height: '90px', backgroundColor: isSelected ? '#cce0f5' : '#a8c2d8', display: 'flex', alignItems: 'center', justifyContent: 'center', transition: 'background-color 0.2s ease' }}>
+    <span style={{ fontSize: '2rem' }}>🏠</span>
+</div>
+Înlocuiește-l cu acesta:
+
+<div
+    style={{
+        height: '90px',
+        backgroundColor: setup.thumbnailUrl ? '#1a1a1e' : (isSelected ? '#cce0f5' : '#a8c2d8'),
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        transition: 'background-color 0.2s ease',
+        padding: setup.thumbnailUrl ? 6 : 0,
+    }}
+>
+    {setup.thumbnailUrl ? (
+        <img
+            src={setup.thumbnailUrl}
+            alt={setup.name || 'Setup preview'}
+            style={{
+                maxWidth: '100%',
+                maxHeight: '100%',
+                width: 'auto',
+                height: 'auto',
+                objectFit: 'contain',
+                display: 'block',
+                borderRadius: 6,
+            }}
+            onError={(e) => {
+                e.currentTarget.style.display = 'none';
+            }}
+        />
+    ) : (
+        <span style={{ fontSize: '2rem' }}>🏠</span>
+    )}
+</div>
+Opțional, ca statusul să arate mai frumos, schimbă și linia asta:
+
+Status: {setup.status || 'Draft'}
+cu:
+
+Status: {String(setup.status || 'DRAFT').toUpperCase() === 'PUBLISHED' ? 'PUBLISHED' : 'DRAFT'}
