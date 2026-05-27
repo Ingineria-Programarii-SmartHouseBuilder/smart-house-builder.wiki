@@ -394,3 +394,50 @@ class DeviceSuggestionAlgorithmServiceTest {
 * **Opinie personală:** Desi a fost util, mai facea greseli, iar primele versiuni aveau coverage cam mic
 * **Corecții aplicate:** Am rezolvat multiple erori de comiplare/runtime
 
+***
+
+# Fourth Sprint
+### 🔹 [TITLU TASK: Modificari algoritm]
+**1. Context & Prompt:**
+In noul string de criterii primeam si lista deviceurilor deja existente in layout, deviceuri pe care trebuia sa ma asigur ca nu pot fi alese de algoritm.
+
+>“Stringul cu criterii pe care il primesc acum are in el si un json ce contine deviceurie, am nevoie sa mi faci o metoda care sa extraga idurile deviceurilor din criteria.
+(exemplu string criteria)
+”
+
+**2. Răspuns AI:**
+```JAVA
+private List<Long> extractDeviceIdsFromCameraData(String json) {
+        List<Long> ids = new ArrayList<>();
+        if (json == null || json.isBlank()) {
+            return ids;
+        }
+
+        try {
+            ObjectMapper mapper = new ObjectMapper();
+            JsonNode root = mapper.readTree(json);
+            JsonNode devicesNode = root.path("devices");
+
+            if (devicesNode.isArray()) {
+                for (JsonNode node : devicesNode) {
+                    if (node.has("id")) {
+                        try {
+                            ids.add(Long.parseLong(node.get("id").asText()));
+                        } catch (NumberFormatException e) {
+                        }
+                    }
+                }
+            }
+        } catch (Exception e) {
+        }
+        return ids;
+    }
+```
+
+**3. Evaluare & Recenzie:**
+* **Acuratețe:** ✅ Ok 
+* **Opinie personală:** Foarte ok, mi a trimis fix ce imi trebuia.
+* **Corecții aplicate:** Niciuna
+
+***
+
