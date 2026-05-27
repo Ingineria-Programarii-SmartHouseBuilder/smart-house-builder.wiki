@@ -425,3 +425,126 @@ Dacă vrei să adaug și o interfață pentru a vedea și încărca layouts-uril
 
 # Sprint 3
 Nu am folosit AI pe parcursul acestui sprint
+
+# Sprint 4
+
+## Model
+Claude (prin intermediul AI Assistant din IntelliJ)
+
+## Prompt
+Vreau sa imi creezi clasa PhysiscalDiscrepancyEngine, care verifica urmatoarele discrepante fizice: sa fie in camera deviceurile, sa nu fie pe usi/geamuri doar daca sunt efectiv window sau door locks, sa vezi daca lumenii acopera camera(aici alegi tu matematica pe care o faci), sa schimbi rangeu hubul in ceva mai mare, distanta dintre 2 pcte e 0.5 metrii si sa verifici sa nu se suprapuna chestii care nu au sens, dar de exemplu un bec se poate suprapune cu un pat, etc
+
+Am adaugat deja implementarea care foloseste PhysicalDiscrepancyEngine in LayoutService. Ar trebui sa returneze acelasi lucru ca si CompatiilityEngine, adica o lista de ValidationResults care spun daca exista erori explicite.
+
+## Asteptari
+Generarea clasei PhysicalDiscrepancyEngine dupa specificatiile date
+
+## Raspuns
+Îți voi crea clasa . Mai întâi las-mă să văd fișierele existente pentru a înțelege structura și cum este deja folosită clasa. `PhysicalDiscrepancyEngine`
+Văd că lipsește o paranteză în LayoutService.java la linia 33. Las-mă să caut mai multe detalii despre structura proiectului pentru a înțelege modelele folosite.
+Acum am toate informațiile necesare. Voi crea clasa PhysicalDiscrepancyEngine și voi corecta eroarea de sintaxă din LayoutService.java.
+Am creat clasa PhysicalDiscrepancyEngine cu toate verificările solicitate:
+Dispozitive în cameră - verifică că toate dispozitivele sunt în interiorul camerelor (folosind bounding box)
+Lock-uri pe uși/geamuri - doar door/window locks pot fi pe uși/ferestre (toleranță 30cm)
+Acoperire lumină - verifică dacă becurile acoperă camera (1 bec = ~50mp cu rază de 4m)
+Rază hub - setată la 15 metri, verifică dacă toate dispozitivele sunt în rază
+Suprapuneri - distanța minimă 0.5m, dar permite suprapuneri logice (ex: bec peste pat, dar nu 2 becuri în același loc)
+Am corectat și eroarea de sintaxă din LayoutService.java:33 (lipsea paranteza).
+
+## Model
+Claude (din AI Assistant IntelliJ)
+
+## Prompt
+Te rog sa scrii cod de test care acopera PhysicalDiscrepancyEngine si orice ai adaugat in LayoutService, daca este cazul
+
+## Asteptari
+Sa fie generat codul de test mentionat
+
+## Raspuns
+Am creat testele complete pentru și am actualizat testele pentru : `PhysicalDiscrepancyEngine``LayoutService`
+## PhysicalDiscrepancyEngineTest
+Creat `Backend/src/test/java/gr/A4/SmartHouseBuilder/engine/PhysicalDiscrepancyEngineTest.java` cu 19 teste care acoperă:
+1. **Null safety**: build null, rooms null, devices null
+2. **Dispozitive în cameră**: dispozitive în afara/înăuntrul camerei
+3. **Lock-uri pe uși/ferestre**: verifică că doar lock-urile pot fi pe uși/ferestre
+4. **Acoperire lumină**: verifică suficiența becurilor pentru suprafața camerei
+5. **Rază hub**: dispozitive în/peste raza hub-ului (15m)
+6. **Suprapuneri**: dispozitive prea aproape (<0.5m), cu excepții logice (bec peste masă)
+
+LayoutServiceTest
+Am adăugat un test nou:
+- verifică că rezultatele de la ambele engine-uri (CompatibilityEngine și PhysicalDiscrepancyEngine) sunt combinate `validateLayout_combinesCompatibilityAndPhysicalErrors`
+
+Build-ul a trecut cu succes, testele compilează corect.
+
+## Model
+ChatGPT Codex
+
+## Prompt
+In Backend, am observat ca ModelMapper nu exporta camerele si astfel rooms ajunge sa fie null mereu. Crezi ca ai putea rezolva asta?
+
+## Asteptari
+Sa imi fie reparata problema mentionata
+
+## Raspuns
+Am rezolvat mapping-ul pentru camere în backend.
+În ModelMapper.java (line 22), toEngineModel copiază acum și id, scale, plus rooms. Am adăugat conversii explicite pentru:
+walls -> Segment2D
+doors -> segment punctiform
+windows -> segment orizontal pe baza x, y, width
+plugs -> Point2D
+Am adăugat și test în ModelMapperTest.java (line 108) ca să verifice că rooms nu mai ajunge null și că toate sub-câmpurile sunt mapate.
+Nu am putut rula testele local: mvnw.cmd pică înainte să pornească Maven cu Cannot index into a null array, iar mvn nu este disponibil în PATH. Modificarea e totuși izolată și acoperită cu testul nou.
+
+## Model
+ChatGPT Codex
+
+## Prompt
+De ce imi apar erorile in frontend cu o operatie in urma? De exemplu, daca pun un televizor samsung inafara unei camere. Nu imi spune nimic dialogul de erori, dar daca il sterg, de abia atunci imi apare eroarea cum ca acesta ar fi pozitionat in exteriorul oricarei camere
+
+## Asteptari
+Sa aflu si eventual sa imi fie rezolvata problema mentionata
+
+## Raspuns
+Da, era un bug de „o stare în urmă”.
+În LayoutCanvas.tsx (line 81), exportData era ținut în state și era recalculat într-un useEffect. Dar validarea era apelată imediat după setPlacedIcons / setLines, înainte ca React să apuce să refacă exportData. De asta backend-ul primea mereu layout-ul precedent: pui TV-ul afară -> trimite versiunea fără TV afară; îl ștergi -> trimite versiunea anterioară cu TV-ul afară.
+Am schimbat asta astfel:
+exportData este derivat direct cu useMemo, nu actualizat întârziat prin setExportData.
+validarea pornește automat după ce exportData curent s-a recalculat.
+răspunsurile vechi de la backend sunt ignorate dacă între timp a pornit o validare mai nouă.
+Am verificat frontend-ul cu npm run build, iar build-ul trece. Au rămas doar două avertismente CSS existente, din Bootstrap/font import, fără legătură cu modificarea.
+
+## Model
+ChatGPT Codex
+
+## Prompt
+In physicaldiscrepancyengine, distanta dintre 2 pcte este 0.5m di cred ca nu este calculata asa. De asemenea, fa  verificarea la lightcoverage sa verifice daca in numele dispozitivelor exista "bec" sau "light" sau"bulb" (ignore case)
+
+## Asteptari
+Sa faca modificarile mentionate
+
+## Raspuns
+Am făcut modificările:
+În PhysicalDiscrepancyEngine.java (line 263), distanțele pentru hub și overlap se calculează acum în metri, ținând cont de scale (cm, mm, grid, etc.).
+În LayoutCanvas.tsx (line 37), exportul trimite acum un punct de grid ca 50cm, adică 0.5m.
+lightCoverage verifică acum și numele dispozitivului pentru bec, light, bulb, case-insensitive, în PhysicalDiscrepancyEngine.java (line 285).
+Am adăugat teste pentru cazul Bec dormitor și pentru distanțe de 50cm / sub 50cm în PhysicalDiscrepancyEngineTest.java (line 212).
+Verificare: CanvasUtils.test.ts trece cu 36/36. Testele backend nu au putut porni deoarece wrapper-ul Maven din repo cade cu Cannot start maven from wrapper, iar mvn nu este instalat global. Suite-ul LayoutCanvas.test.tsx are un test existent care pică și rulat singur pe mesajul Eroare la salvare; restul din rularea relevantă au trecut.
+
+## Model
+ ChatGPT Codex
+
+## Prompt
+Imi poti genera cod de test pentru layoutcanvas.tsx, physicaldiscrepancyengine si modelmapper?
+
+## Asteptari
+Sa imi genereze codul de test mentionat
+
+## Raspuns
+Am adăugat testele cerute în:
+LayoutCanvas.test.tsx: încărcare setup existent din canvasState, salvare cu PUT, creare + publicare setup nou.
+PhysicalDiscrepancyEngineTest.java: verificare scală grid pentru raza hub-ului și ușă cu segment de lungime zero.
+ModelMapperTest.java: camere null, elemente nested null, ferestre fără width sau fără x.
+Verificare: npm test -- LayoutCanvas.test.tsx trece, 16/16 teste.
+Nu am putut rula testele backend local pentru că Maven wrapper-ul eșuează cu Cannot start maven from wrapper, iar mvn nu este instalat în PATH. Codul de test backend este însă adăugat și aliniat cu stilul existent.
+
