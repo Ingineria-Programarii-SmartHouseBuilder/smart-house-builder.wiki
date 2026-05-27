@@ -49,6 +49,8 @@ Am corectat manual instanțierea Map.of în Map.<String, Object>of pentru a resp
 
 Am verificat local raportul JaCoCo (calea: Backend/target/site/jacoco/index.html) pentru a confirma că aceste noi teste cresc procentul de coverage conform cerințelor de DevOps.
 
+🔹 [25 Mai 2026]
+
 Task: Implementarea funcționalității de Wishlist pentru produse (Devices) în backend, extinzând sistemul existent de salvări.
 
 Asistent AI Utilizat: Gemini
